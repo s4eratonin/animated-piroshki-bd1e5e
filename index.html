@@ -286,24 +286,24 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .bt2{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:800;line-height:26px}
 .stat{margin-top:10px;font-size:12px;color:#5F6172;text-align:center}
 .stat.fr{width:100%;min-height:36px;padding:6px 10px !important;border-radius:10px !important;background:#EFECE4 !important;color:#3B3F54 !important;font-size:12px !important;text-align:center !important}
-.segs{display:flex;gap:4px;margin-top:14px}.segs span{flex:1;height:4px;border-radius:2px;background:#E2DED3;transition:background .2s ease-out}.segs span.done{background:#9DB5F7}.segs span.on{background:#3F6BF0}
-.deck{position:relative;flex:1 1 0 !important;min-height:300px;margin:18px 0 0}.deck,.deck *{touch-action:pan-y}
-.dk{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:28px}.dk1{background:#D5E0FF;transform:rotate(-3deg) translateY(5px)}.dk2{background:#E3DAFB;transform:rotate(3.2deg) translateY(8px)}
-.cardx{position:absolute;left:0;right:0;top:0;bottom:0;box-sizing:border-box;padding:24px 22px 22px;border-radius:28px;background:#fff;box-shadow:0 10px 28px rgba(35,38,58,.10);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.segs{display:flex;gap:4px;margin-top:12px}.segs span{flex:1;height:4px;border-radius:2px;background:#E2DED3;transition:background .2s ease-out}.segs span.done{background:#9DB5F7}.segs span.on{background:#3F6BF0}
+.deck{position:relative;flex:1 1 0 !important;min-height:300px;margin:14px 0 0}.deck,.deck *{touch-action:pan-y}
+.dk{position:absolute;top:0;bottom:0;border-radius:28px;background:#fff;border:1px solid #E4E0D6;box-shadow:0 8px 18px rgba(35,38,58,.10)}.dk1{left:14px;right:14px;transform:translateY(11px);background:#EDF2FF;border-color:#D9E2FA}.dk2{left:28px;right:28px;transform:translateY(22px);background:#E1E9FF;border-color:#CFDAF8}
+.cardx{position:absolute;left:0;right:0;top:0;bottom:0;box-sizing:border-box;padding:20px 22px 18px;border-radius:28px;background:#fff;border:1px solid #E9E5DC;box-shadow:0 10px 24px rgba(35,38,58,.12);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
 .cardx.cinA{animation:cardInA .26s cubic-bezier(.22,1,.36,1) both}.cardx.cinB{animation:cardInB .26s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinA{animation-name:cardRevA}.cardx.rev.cinB{animation-name:cardRevB}
 @keyframes cardInA{from{opacity:0;transform:translateX(36px) rotate(2deg)}to{opacity:1;transform:none}}@keyframes cardInB{from{opacity:0;transform:translateX(36px) rotate(2deg)}to{opacity:1;transform:none}}
 @keyframes cardRevA{from{opacity:0;transform:translateX(-36px) rotate(-2deg)}to{opacity:1;transform:none}}@keyframes cardRevB{from{opacity:0;transform:translateX(-36px) rotate(-2deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cardx{animation:none !important}}
-.swh{display:block;height:20px;margin-top:12px;text-align:center;font-size:12px;line-height:20px;color:#8A8D9A}
-.ck{display:block;flex-shrink:0;margin-bottom:12px;font-size:13px;font-weight:800;color:#2F56D8}
-.cbig{display:block !important;width:100%;font-size:21px !important;font-weight:800 !important;line-height:1.5 !important;color:#23263A !important;text-align:left}
+.swh{flex:1;min-width:0;text-align:center;font-size:12px;line-height:20px;color:#8A8D9A;white-space:nowrap}
+.ck{display:block;flex-shrink:0;margin-bottom:8px;font-size:13px;font-weight:800;color:#2F56D8}
+.cbig{display:block !important;width:100%;font-size:19px !important;font-weight:800 !important;line-height:1.45 !important;color:#23263A !important;text-align:left}
 .cmid{display:block !important;width:100%;font-size:17px !important;font-weight:500 !important;line-height:1.7 !important;color:#23263A !important;text-align:left}
-.cimg{width:84px;height:84px;object-fit:contain;margin:auto 0 0 auto;flex-shrink:0}
+.cex{margin-top:14px;flex-shrink:0}.ck2{display:block;margin-bottom:4px;font-size:13px;font-weight:800;color:#5F6172}.cex .hbtn{display:block !important;width:100%;text-align:left;font-size:15px !important;line-height:1.55 !important;color:#3B3F54 !important}
 .cdo{display:flex;gap:12px;padding:16px;border-radius:18px;background:#EAF1FF;font-size:15px;line-height:1.6;color:#3B3F54}.cdo+.cdo{margin-top:10px}.cdo.no{background:#F3F1EB}.cdo b{display:block;font-size:14px;font-weight:800;color:#2F56D8;margin-bottom:2px}.cdo.no b{color:#3B3F54}
 .cmk{width:28px;height:28px;flex-shrink:0;border-radius:14px;background:#3F6BF0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}.cdo.no .cmk{background:#8A8D9A}
-.cardx .part{display:block;margin-top:0}.cardx .ph{font-size:20px;font-weight:800;line-height:1.4}.cardx .pb{margin-top:10px !important;font-size:16px !important;line-height:1.7 !important}.cardx .figc{margin-top:16px;background:#F8F7F3;border-color:#F0EDE5}
-.cend{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}.cnav{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between}.cardx .chip{align-self:center !important;margin-top:18px !important}.cardx .memo{margin-top:18px}.cend img{width:96px;height:96px;object-fit:contain}
-.app.big .cbig{font-size:23px !important}.app.big .cmid{font-size:19px !important}.app.big .cardx .pb{font-size:18px !important}
+.cardx .part{display:block;margin-top:0}.cardx .ph{font-size:20px;font-weight:800;line-height:1.4}.cardx .pb{margin-top:10px !important;font-size:16px !important;line-height:1.7 !important}.cardx .figc{margin-top:14px;padding:10px 6px 8px;background:#F8F7F3;border-color:#F0EDE5;flex-shrink:0}
+.cend{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:28px;height:24px}.cnav .lnk{flex-shrink:0;font-size:13px !important;text-decoration:none !important;color:#5F6172 !important}.cardx .chip{align-self:center !important;margin-top:18px !important}.cardx .memo{margin-top:18px}.cend img{width:96px;height:96px;object-fit:contain}
+.app.big .cbig{font-size:21px !important}.app.big .cmid{font-size:19px !important}.app.big .cardx .pb{font-size:18px !important}
 .easy{margin-top:16px !important;padding:16px 18px !important;border-radius:18px !important;background:#EAF1FF !important;color:#23263A;font-size:17px;font-weight:700;line-height:1.55}
 .eh{display:block;font-size:13px;font-weight:800;margin-bottom:4px;color:#2F56D8}
 .exc{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:0 2px;font-size:15px;line-height:1.65}
@@ -550,7 +550,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
     <sc-if value="{{dict.fromBook}}" hint-placeholder-val="{{false}}"><button class="lnk" onClick="{{dict.toBook}}" style="align-self: flex-start; margin-top: 4px; margin-bottom: -8px; text-decoration: none">‹ 책으로 돌아가기</button></sc-if>
     <sc-if value="{{dict.isFree}}" hint-placeholder-val="{{false}}"><button class="stat fr" onClick="{{dict.toTrack}}">둘러보는 중 · 이어서 학습하기 진도는 그대로예요 <b>돌아가기 ›</b></button></sc-if>
     <sc-if value="{{dict.learn}}" hint-placeholder-val="{{true}}">
-      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 18px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 12px">
         <span class="eyebrow eng one" style="margin-top: 0">{{pg.en}}</span>
         <sc-if value="{{dict.isTrack}}" hint-placeholder-val="{{true}}"><span class="mute" style="flex-shrink: 0; font-size: 12px">{{dict.trackN}} / {{dict.total}}</span></sc-if>
       </div>
@@ -567,17 +567,27 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         <sc-if value="{{dict.lay1}}" hint-placeholder-val="{{true}}"><span class="dk dk1" aria-hidden="true"></span></sc-if>
         <div class="cardx {{dict.cardCls}}">
           <sc-if value="{{dict.cEasy}}" hint-placeholder-val="{{true}}">
-            <span class="ck">쉽게 말하면</span>
+            <span class="ck">한 줄 요약</span>
             <button class="hbtn cbig" onClick="{{dict.hlEasy}}"><span class="{{dict.easyCls}}">{{pg.easy}}</span></button>
-            <img class="cimg mm" src="{{dict.exImg}}" alt="">
+            <sc-if value="{{dict.fig0}}" hint-placeholder-val="{{false}}">
+              <div class="figc">
+                <div><div class="figp"><sc-for list="{{dict.fa}}" as="e" hint-placeholder-count="3"><span class="fe" style="left: {{e.x}}px; top: {{e.y}}px; width: {{e.w}}px; height: {{e.h}}px; line-height: {{e.lh}}px; background: {{e.bg}}; border-radius: {{e.r}}px; border: {{e.bd}}; font-size: {{e.fs}}px; font-weight: {{e.fw}}; color: {{e.col}}; text-align: {{e.al}}">{{e.t}}</span></sc-for></div><span class="figl">{{dict.fac}}</span></div>
+                <span class="figd"></span>
+                <div><div class="figp"><sc-for list="{{dict.fb}}" as="e" hint-placeholder-count="3"><span class="fe" style="left: {{e.x}}px; top: {{e.y}}px; width: {{e.w}}px; height: {{e.h}}px; line-height: {{e.lh}}px; background: {{e.bg}}; border-radius: {{e.r}}px; border: {{e.bd}}; font-size: {{e.fs}}px; font-weight: {{e.fw}}; color: {{e.col}}; text-align: {{e.al}}">{{e.t}}</span></sc-for></div><span class="figl on">{{dict.fbc}}</span></div>
+              </div>
+            </sc-if>
+            <div class="cex"><span class="ck2">예를 들면</span><button class="hbtn" onClick="{{dict.hlEx}}"><span class="{{dict.exCls}}">{{pg.ex}}</span></button></div>
           </sc-if>
           <sc-if value="{{dict.cLead}}" hint-placeholder-val="{{false}}">
-            <span class="ck">한눈에 보면</span>
+            <span class="ck">한 줄 요약</span>
             <button class="hbtn cmid" onClick="{{dict.hlLead}}"><span class="{{dict.leadCls}}">{{pg.lead}}</span></button>
-          </sc-if>
-          <sc-if value="{{dict.cEx}}" hint-placeholder-val="{{false}}">
-            <span class="ck">예를 들면</span>
-            <button class="hbtn cmid" onClick="{{dict.hlEx}}"><span class="{{dict.exCls}}">{{pg.ex}}</span></button>
+            <sc-if value="{{dict.fig0}}" hint-placeholder-val="{{false}}">
+              <div class="figc">
+                <div><div class="figp"><sc-for list="{{dict.fa}}" as="e" hint-placeholder-count="3"><span class="fe" style="left: {{e.x}}px; top: {{e.y}}px; width: {{e.w}}px; height: {{e.h}}px; line-height: {{e.lh}}px; background: {{e.bg}}; border-radius: {{e.r}}px; border: {{e.bd}}; font-size: {{e.fs}}px; font-weight: {{e.fw}}; color: {{e.col}}; text-align: {{e.al}}">{{e.t}}</span></sc-for></div><span class="figl">{{dict.fac}}</span></div>
+                <span class="figd"></span>
+                <div><div class="figp"><sc-for list="{{dict.fb}}" as="e" hint-placeholder-count="3"><span class="fe" style="left: {{e.x}}px; top: {{e.y}}px; width: {{e.w}}px; height: {{e.h}}px; line-height: {{e.lh}}px; background: {{e.bg}}; border-radius: {{e.r}}px; border: {{e.bd}}; font-size: {{e.fs}}px; font-weight: {{e.fw}}; color: {{e.col}}; text-align: {{e.al}}">{{e.t}}</span></sc-for></div><span class="figl on">{{dict.fbc}}</span></div>
+              </div>
+            </sc-if>
           </sc-if>
           <sc-if value="{{dict.cDd}}" hint-placeholder-val="{{false}}">
             <span class="ck">이렇게 쓴다</span>
@@ -610,7 +620,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
           <sc-if value="{{dict.cEnd}}" hint-placeholder-val="{{false}}">
             <div class="cend">
               <img class="mm" src="/_blob/2094e444d8c4aa4a70885eba784dea4d" alt="">
-              <span class="cbig" style="text-align: center">카드 {{dict.readN}}장, 다 읽었어요</span>
+              <span class="cbig" style="text-align: center">{{dict.endTitle}}</span>
               <span class="rs" style="text-align: center">{{dict.endSub}}</span>
             </div>
             <sc-if value="{{dict.memoShow}}" hint-placeholder-val="{{false}}">
@@ -631,13 +641,11 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         <button class="chip" onClick="{{dict.memoEdit}}" style="align-self: flex-start; margin-top: 22px; height: 44px; background: #EFECE4 !important; border-color: #EFECE4 !important; color: #23263A !important; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-5 6H5V4z"></path><path d="M14 20v-6h5"></path></svg> 메모 추가</button>
       </sc-if>
 
-      
-            <div class="cnav"><button class="lnk" onClick="{{dict.prev}}" style="text-decoration: none; color: #5F6172 !important">‹ 이전 개념</button><button class="lnk" onClick="{{dict.next}}" style="text-decoration: none; color: #2F56D8 !important; font-weight: 700">다음 개념 ›</button></div>
           </sc-if>
         </div>
       </div>
-      <span class="swh">{{dict.hint}}</span>
-      <div style="height: 46px"></div>
+      <div class="cnav"><button class="lnk" onClick="{{dict.prev}}">‹ 이전 개념</button><span class="swh">{{dict.hint}}</span><button class="lnk" onClick="{{dict.next}}">다음 개념 ›</button></div>
+      <div style="height: 40px"></div>
     </sc-if>
 
     <sc-if value="{{dict.noQuiz}}" hint-placeholder-val="{{false}}">
@@ -1507,7 +1515,7 @@ class Component extends DCLogic {
 
   cards(pg) {
     const c = [];
-    if (pg.easy) c.push({ k: 'easy' }, { k: 'ex' }, { k: 'dd' }); else if (pg.lead) c.push({ k: 'lead' });
+    if (pg.easy) c.push({ k: 'easy' }, { k: 'dd' }); else if (pg.lead) c.push({ k: 'lead' });
     pg.parts.forEach((p, i) => c.push({ k: 'part', i: i }));
     c.push({ k: 'end' });
     return c;
@@ -1854,7 +1862,7 @@ class Component extends DCLogic {
   openPage(pid, mode, solo, focus, fromSearch) {
     if (this.state.bk === 'cafe' && mode === 'practice' && !solo && pid > 6) solo = true;
     const seen = [pid].concat(this.state.seen.filter((x) => x !== pid)).slice(0, 6);
-    this.setState({ view: 'dict', stack: [], pk: null, pid: pid, mode: mode || 'learn', solo: !!solo, focus: null, step: focus == null ? 0 : focus + ((pp) => (pp.easy ? 3 : pp.lead ? 1 : 0))(this.d().pages[pid]), dir: 1, memoOpen: false, detailOpen: focus != null, intro: mode === 'practice' && this.state.introShown ? false : this.state.intro, introShown: this.state.introShown || mode === 'practice', seen: seen, lastLearn: (mode || 'learn') === 'learn' ? { pid: pid, solo: !!solo } : this.state.lastLearn, fromSearch: fromSearch === true ? 'search' : (fromSearch || false), trackPid: !solo && (mode || 'learn') === 'learn' ? Math.max(this.state.trackPid, pid) : this.state.trackPid });
+    this.setState({ view: 'dict', stack: [], pk: null, pid: pid, mode: mode || 'learn', solo: !!solo, focus: null, step: focus == null ? 0 : focus + ((pp) => (pp.easy ? 2 : pp.lead ? 1 : 0))(this.d().pages[pid]), dir: 1, memoOpen: false, detailOpen: focus != null, intro: mode === 'practice' && this.state.introShown ? false : this.state.intro, introShown: this.state.introShown || mode === 'practice', seen: seen, lastLearn: (mode || 'learn') === 'learn' ? { pid: pid, solo: !!solo } : this.state.lastLearn, fromSearch: fromSearch === true ? 'search' : (fromSearch || false), trackPid: !solo && (mode || 'learn') === 'learn' ? Math.max(this.state.trackPid, pid) : this.state.trackPid });
     this.toTop(focus);
   }
   openPost(id) {
@@ -2003,7 +2011,7 @@ class Component extends DCLogic {
       };
       const memo = s.marks.find((m) => m.key === 'm' + s.pid);
       const step = (d) => () => this.openPage((s.pid + d + P.length) % P.length, 'learn', s.solo);
-      const cards = this.cards(pg); const st = Math.min(s.step, cards.length - 1); const cur = cards[st];
+      const cards = this.cards(pg); const st = Math.min(s.step, cards.length - 1); const cur = cards[st]; const FG0 = this.figs()[s.pid]; const firstPart = cards[0].k === 'part';
       out.dict = {
         crumb: this.crumb(pg), exImg: ['/_blob/459a712630c64bf3363d5dfaa6de2053', '/_blob/2094e444d8c4aa4a70885eba784dea4d', '/_blob/7da47b16ce8b7ba2ba1f6ec7ac514106'][s.pid % 3],  isFree: s.solo && learn, isTrack: !s.solo && learn, trackN: s.trackPid + 1, total: P.length, toTrack: () => this.openPage(s.trackPid, 'learn'), fromSearch: s.fromSearch === 'search', toSearch: () => this.go('search'), fromBook: s.fromSearch === 'book', toBook: () => this.go('book'), bigCls: s.set.c ? 'big' : '', intro: !learn && has && s.intro, introOk: () => this.setState({ intro: false }),
         openPicker: () => this.setState({ pk: s.pk ? null : { c: pg.c, s: pg.s } }), chev: s.pk ? 'rotate(180deg)' : 'rotate(0deg)', pkLabel: s.pk ? '목차 닫기' : '목차 열기',
@@ -2019,17 +2027,18 @@ class Component extends DCLogic {
         },
         cEasy: cur.k === 'easy', cEx: cur.k === 'ex', cDd: cur.k === 'dd', cLead: cur.k === 'lead', cPart: cur.k === 'part', cEnd: cur.k === 'end',
         stepN: cur.k === 'part' ? cur.i + 1 : 0, stepNow: st + 1, cardN: cards.length, readN: cards.length - 1, stepLabel: (st + 1) + ' / ' + cards.length,
-        endSub: has ? '읽은 건 한 문제로 확인해 보세요' : '다음 개념으로 넘어가 보세요',
+        endTitle: '끝까지 다 읽었어요', endSub: has ? '이제 한 문제 풀어 볼까요?' : '다음 개념으로 넘어가 볼까요?',
+        fig0: !!FG0 && st === 0 && cur.k !== 'part', fa: FG0 ? FG0.a : [], fb: FG0 ? FG0.b : [], fac: FG0 ? FG0.ac : '', fbc: FG0 ? FG0.bc : '',
         backCls: st === 0 ? 'off' : '', fwdCls: st >= cards.length - 1 ? 'off' : '',
         segs: cards.map((x, i) => ({ cls: i < st ? 'done' : i === st ? 'on' : '' })),
         lay1: cards.length - 1 - st >= 1, lay2: cards.length - 1 - st >= 2,
         cardCls: (st % 2 ? 'cinA' : 'cinB') + (s.dir < 0 ? ' rev' : ''),
         stepNext: () => this.card(1), stepBack: () => this.card(-1),
-        deckRef: (el) => this.bindDeck(el), hint: st === 0 ? '카드를 옆으로 밀어 넘겨요' : '',
+        deckRef: (el) => this.bindDeck(el), hint: st === 0 ? '옆으로 밀어 넘겨요' : '',
         detailChev: s.detailOpen ? 'rotate(180deg)' : 'rotate(0deg)', detailTog: () => this.setState({ detailOpen: !s.detailOpen }), partN: pg.parts.length, leadCls: this.hasMark(s.pid + ':L') ? 'hl' : '', hlLead: hl(s.pid + ':L', pg.lead), easyCls: this.hasMark(s.pid + ':E') ? 'hl' : '', hlEasy: hl(s.pid + ':E', pg.easy), exCls: this.hasMark(s.pid + ':X') ? 'hl' : '', hlEx: hl(s.pid + ':X', pg.ex),
         parts: ((FG) => pg.parts.map((p, i) => ({
           id: 'part' + i, n: i + 1, h: p.h, b: p.b, hasB: !!p.b,
-          hasFig: !!(FG && FG.at === i), fa: FG && FG.at === i ? FG.a : [], fb: FG && FG.at === i ? FG.b : [], fac: FG ? FG.ac : '', fbc: FG ? FG.bc : '',
+          hasFig: !!(FG && firstPart && i === 0), fa: FG && firstPart && i === 0 ? FG.a : [], fb: FG && firstPart && i === 0 ? FG.b : [], fac: FG ? FG.ac : '', fbc: FG ? FG.bc : '',
           cls: this.hasMark(s.pid + ':' + i) ? 'hl' : '', hl: hl(s.pid + ':' + i, p.b),
           subs: p.subs.map((x, j) => ({ h: x.h, b: x.b, cls: this.hasMark(s.pid + ':' + i + ':' + j) ? 'hl' : '', hl: hl(s.pid + ':' + i + ':' + j, x.b) }))
         })).filter((x, i) => cur.k === 'part' && i === cur.i))(this.figs()[s.pid]),
