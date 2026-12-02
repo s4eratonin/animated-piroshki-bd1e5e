@@ -290,7 +290,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .deck{position:relative;flex:1 0 auto !important;min-height:260px;margin:14px 0 0;display:flex;flex-direction:column}.deck{user-select:none;-webkit-user-select:none}.deck,.deck *{touch-action:pan-y}
 .dk{position:absolute;top:0;bottom:0;border-radius:28px;background:#fff;border:1px solid #E4E0D6;box-shadow:0 8px 18px rgba(35,38,58,.10)}.dk1{left:14px;right:14px;transform:translateY(11px);background:#EDF2FF;border-color:#D9E2FA}.dk2{left:28px;right:28px;transform:translateY(22px);background:#E1E9FF;border-color:#CFDAF8}
 .cardx{position:relative;flex:1 0 auto;box-sizing:border-box;padding:20px 22px 18px;border-radius:28px;background:#fff;border:1px solid #E9E5DC;box-shadow:0 10px 24px rgba(35,38,58,.12);display:flex;flex-direction:column;overflow:hidden}
-.cardx{will-change:transform;transform-origin:50% 100%}
+.cardx{will-change:transform;transform-origin:50% 100%}.cmidw{margin:auto 0;display:flex;flex-direction:column;padding-bottom:12px}.cardx>.ck+*{margin-top:auto}.cardx>*:last-child{margin-bottom:auto}.cardx>.cdo{flex:1 1 0;align-items:center;margin-top:0 !important;margin-bottom:0 !important;padding:18px 18px;font-size:16px}.cardx>.cdo+.cdo{margin-top:10px !important}.cardx>.cdo b{font-size:15px;margin-bottom:4px}.cardx>.cdo .cmk{width:34px;height:34px;border-radius:17px;font-size:19px}
 .cardx.cinA{animation:cardInA .3s cubic-bezier(.22,1,.36,1) both}.cardx.cinB{animation:cardInB .3s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinA{animation:cardRevA .3s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinB{animation:cardRevB .3s cubic-bezier(.22,1,.36,1) both}
 @keyframes cardInA{from{transform:translateY(11px) scale(.92)}to{transform:none}}@keyframes cardInB{from{transform:translateY(11px) scale(.92)}to{transform:none}}
 @keyframes cardRevA{from{transform:translateX(-120%) rotate(-12deg)}to{transform:none}}@keyframes cardRevB{from{transform:translateX(-120%) rotate(-12deg)}to{transform:none}}
@@ -302,7 +302,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .cex{margin-top:14px;flex-shrink:0}.ck2{display:block;margin-bottom:4px;font-size:13px;font-weight:800;color:#5F6172}.cex .hbtn{display:block !important;width:100%;text-align:left;font-size:15px !important;line-height:1.55 !important;color:#3B3F54 !important}
 .cdo{display:flex;gap:12px;padding:16px;border-radius:18px;background:#EAF1FF;font-size:15px;line-height:1.6;color:#3B3F54}.cdo+.cdo{margin-top:10px}.cdo.no{background:#F3F1EB}.cdo b{display:block;font-size:14px;font-weight:800;color:#2F56D8;margin-bottom:2px}.cdo.no b{color:#3B3F54}
 .cmk{width:28px;height:28px;flex-shrink:0;border-radius:14px;background:#3F6BF0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}.cdo.no .cmk{background:#8A8D9A}
-.cardx .part{display:block;margin-top:0}.cardx .ph{font-size:20px;font-weight:800;line-height:1.4}.cardx .pb{margin-top:10px !important;font-size:16px !important;line-height:1.7 !important}.cardx .figc{margin-top:14px;padding:10px 6px 8px;background:#F8F7F3;border-color:#F0EDE5;flex-shrink:0}
+.cardx .part{display:block;margin-top:0}.cardx .ph{font-size:23px;font-weight:800;line-height:1.4}.cardx .pb{margin-top:12px !important;font-size:17px !important;line-height:1.75 !important}.cardx .figc{margin-top:14px;padding:10px 6px 8px;background:#F8F7F3;border-color:#F0EDE5;flex-shrink:0}
 .cend{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:28px;height:24px}.cnav .lnk{flex-shrink:0;font-size:13px !important;text-decoration:none !important;color:#5F6172 !important}.cardx .chip{align-self:center !important;margin-top:18px !important}.cardx .memo{margin-top:18px}.cend img{width:96px;height:96px;object-fit:contain}
 .app.big .cbig{font-size:21px !important}.app.big .cmid{font-size:19px !important}.app.big .cardx .pb{font-size:18px !important}
 .easy{margin-top:16px !important;padding:16px 18px !important;border-radius:18px !important;background:#EAF1FF !important;color:#23263A;font-size:17px;font-weight:700;line-height:1.55}
@@ -597,7 +597,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
           </sc-if>
           <sc-if value="{{dict.cPart}}" hint-placeholder-val="{{false}}">
             <span class="ck">강의 내용 {{dict.stepN}} / {{dict.partN}}</span>
-            <sc-for list="{{dict.parts}}" as="pt" hint-placeholder-count="3">
+            <div class="cmidw"><sc-for list="{{dict.parts}}" as="pt" hint-placeholder-count="3">
         <div class="part" id="{{pt.id}}">
           <div style="flex: 1; min-width: 0">
             <span class="ph">{{pt.h}}</span>
@@ -606,7 +606,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
             </sc-if>
             <sc-if value="{{pt.hasFig}}" hint-placeholder-val="{{false}}">
               <div class="figc">
-                <div><div class="figp"><sc-for list="{{pt.fa}}" as="e" hint-placeholder-count="3"><span class="fe" style="left: {{e.x}}px; top: {{e.y}}px; width: {{e.w}}px; height: {{e.h}}px; line-height: {{e.lh}}px; background: {{e.bg}}; border-radius: {{e.r}}px; border: {{e.bd}}; font-size: {{e.fs}}px; font-weight: {{e.fw}}; color: {{e.col}}; text-align: {{e.al}}">{{e.t}}</span></sc-for></div><span class="figl">{{pt.fac}}</span></div>
+                <div><div class="figp"><sc-for list="{{pt.fa}}" as="e" hint-placeholder-count="3"><span class="fe" style="left: {{e.x}}px; top: {{e.y}}px; width: {{e.w}}px; height: {{e.h}}px; line-height: {{e.lh}}px; background: {{e.bg}}; border-radius: {{e.r}}px; border: {{e.bd}}; font-size: {{e.fs}}px; font-weight: {{e.fw}}; color: {{e.col}}; text-align: {{e.al}}">{{e.t}}</span></sc-for></div></div><span class="figl">{{pt.fac}}</span></div>
                 <span class="figd"></span>
                 <div><div class="figp"><sc-for list="{{pt.fb}}" as="e" hint-placeholder-count="3"><span class="fe" style="left: {{e.x}}px; top: {{e.y}}px; width: {{e.w}}px; height: {{e.h}}px; line-height: {{e.lh}}px; background: {{e.bg}}; border-radius: {{e.r}}px; border: {{e.bd}}; font-size: {{e.fs}}px; font-weight: {{e.fw}}; color: {{e.col}}; text-align: {{e.al}}">{{e.t}}</span></sc-for></div><span class="figl on">{{pt.fbc}}</span></div>
               </div>
@@ -619,7 +619,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
       </sc-for>
           </sc-if>
           <sc-if value="{{dict.cEnd}}" hint-placeholder-val="{{false}}">
-            <div class="cend">
+            <div class="cmidw"><div class="cend">
               <img class="mm" src="/_blob/2094e444d8c4aa4a70885eba784dea4d" alt="">
               <span class="cbig" style="text-align: center">{{dict.endTitle}}</span>
               <span class="rs" style="text-align: center">{{dict.endSub}}</span>
@@ -640,8 +640,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
       </sc-if>
       <sc-if value="{{dict.memoAdd}}" hint-placeholder-val="{{true}}">
         <button class="chip" onClick="{{dict.memoEdit}}" style="align-self: flex-start; margin-top: 22px; height: 44px; background: #EFECE4 !important; border-color: #EFECE4 !important; color: #23263A !important; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-5 6H5V4z"></path><path d="M14 20v-6h5"></path></svg> 메모 추가</button>
-      </sc-if>
-
+      </sc-if></div>
           </sc-if>
         </div>
       </div>
