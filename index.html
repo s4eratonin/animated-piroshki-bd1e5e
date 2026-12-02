@@ -287,12 +287,13 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .stat{margin-top:10px;font-size:12px;color:#5F6172;text-align:center}
 .stat.fr{width:100%;min-height:36px;padding:6px 10px !important;border-radius:10px !important;background:#EFECE4 !important;color:#3B3F54 !important;font-size:12px !important;text-align:center !important}
 .segs{display:flex;gap:4px;margin-top:12px}.segs span{flex:1;height:4px;border-radius:2px;background:#E2DED3;transition:background .2s ease-out}.segs span.done{background:#9DB5F7}.segs span.on{background:#3F6BF0}
-.deck{position:relative;flex:1 0 auto !important;min-height:260px;margin:14px 0 0;display:flex;flex-direction:column}.deck,.deck *{touch-action:pan-y}
+.deck{position:relative;flex:1 0 auto !important;min-height:260px;margin:14px 0 0;display:flex;flex-direction:column}.deck{user-select:none;-webkit-user-select:none}.deck,.deck *{touch-action:pan-y}
 .dk{position:absolute;top:0;bottom:0;border-radius:28px;background:#fff;border:1px solid #E4E0D6;box-shadow:0 8px 18px rgba(35,38,58,.10)}.dk1{left:14px;right:14px;transform:translateY(11px);background:#EDF2FF;border-color:#D9E2FA}.dk2{left:28px;right:28px;transform:translateY(22px);background:#E1E9FF;border-color:#CFDAF8}
 .cardx{position:relative;flex:1 0 auto;box-sizing:border-box;padding:20px 22px 18px;border-radius:28px;background:#fff;border:1px solid #E9E5DC;box-shadow:0 10px 24px rgba(35,38,58,.12);display:flex;flex-direction:column;overflow:hidden}
-.cardx.cinA{animation:cardInA .26s cubic-bezier(.22,1,.36,1) both}.cardx.cinB{animation:cardInB .26s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinA{animation-name:cardRevA}.cardx.rev.cinB{animation-name:cardRevB}
-@keyframes cardInA{from{opacity:0;transform:translateX(36px) rotate(2deg)}to{opacity:1;transform:none}}@keyframes cardInB{from{opacity:0;transform:translateX(36px) rotate(2deg)}to{opacity:1;transform:none}}
-@keyframes cardRevA{from{opacity:0;transform:translateX(-36px) rotate(-2deg)}to{opacity:1;transform:none}}@keyframes cardRevB{from{opacity:0;transform:translateX(-36px) rotate(-2deg)}to{opacity:1;transform:none}}
+.cardx{will-change:transform;transform-origin:50% 100%}
+.cardx.cinA{animation:cardInA .3s cubic-bezier(.22,1,.36,1) both}.cardx.cinB{animation:cardInB .3s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinA{animation:cardRevA .3s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinB{animation:cardRevB .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes cardInA{from{transform:translateY(11px) scale(.92)}to{transform:none}}@keyframes cardInB{from{transform:translateY(11px) scale(.92)}to{transform:none}}
+@keyframes cardRevA{from{transform:translateX(-120%) rotate(-12deg)}to{transform:none}}@keyframes cardRevB{from{transform:translateX(-120%) rotate(-12deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.cardx{animation:none !important}}
 .swh{flex:1;min-width:0;text-align:center;font-size:12px;line-height:20px;color:#8A8D9A;white-space:nowrap}
 .ck{display:block;flex-shrink:0;margin-bottom:8px;font-size:13px;font-weight:800;color:#2F56D8}
@@ -1521,17 +1522,66 @@ class Component extends DCLogic {
     return c;
   }
   card(d) {
-    const s = this.state; if (s.view !== 'dict' || s.mode !== 'learn' || s.pk) return;
+    const s = this.state; if (s.view !== 'dict' || s.mode !== 'learn' || s.pk) return false;
     const n = this.cards(this.d().pages[s.pid]).length, to = Math.min(s.step, n - 1) + d;
-    if (to < 0 || to > n - 1) return;
+    if (to < 0 || to > n - 1) return false;
     this.setState({ step: to, dir: d, memoOpen: false });
+    return true;
+  }
+  canCard(d) {
+    const s = this.state; const n = this.cards(this.d().pages[s.pid]).length, to = Math.min(s.step, n - 1) + d;
+    return to >= 0 && to <= n - 1;
+  }
+  flip(d, fromX) {
+    const el = this._deck, c = el && el.querySelector('.cardx');
+    if (!this.canCard(d)) { if (c) { c.style.animation = 'none'; c.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1)'; c.style.transform = ''; setTimeout(() => { c.style.transition = ''; }, 240); } return; }
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!c || calm || this._flip) { if (c) c.style.cssText = ''; this.card(d); return; }
+    const swap = () => {
+      c.style.cssText = 'visibility:hidden'; this.card(d); this._flip = false;
+      const show = () => { const k = this._deck && this._deck.querySelector('.cardx'); if (k) k.style.cssText = ''; c.style.cssText = ''; };
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(show)); else show();
+    };
+    if (d > 0) {
+      this._flip = true;
+      c.style.animation = 'none'; c.style.transition = 'transform .2s cubic-bezier(.4,0,1,1), opacity .2s linear';
+      c.style.transform = 'translateX(-125%) rotate(-12deg)'; c.style.opacity = '0.2';
+      setTimeout(swap, 190);
+    } else if (fromX) {
+      this._flip = true;
+      c.style.animation = 'none'; c.style.transition = 'transform .16s ease-out, opacity .16s linear';
+      c.style.transform = 'translateY(11px) scale(.92)'; c.style.opacity = '0.4';
+      setTimeout(swap, 150);
+    } else { c.style.cssText = ''; this.card(d); }
   }
   bindDeck(el) {
-    if (!el || el.__deck) return; el.__deck = true;
-    let x0 = null, y0 = 0;
-    el.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; });
-    const up = (e) => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) this.card(dx < 0 ? 1 : -1); };
-    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { x0 = null; });
+    if (!el) return; this._deck = el;
+    if (el.__deck) return; el.__deck = true;
+    let x0 = null, y0 = 0, drag = false, dx = 0, t0 = 0, last = 0;
+    const card = () => el.querySelector('.cardx');
+    el.addEventListener('pointerdown', (e) => { if (this._flip) return; x0 = e.clientX; y0 = e.clientY; drag = false; dx = 0; t0 = Date.now(); });
+    el.addEventListener('pointermove', (e) => {
+      if (x0 == null) return;
+      dx = e.clientX - x0; const dy = e.clientY - y0;
+      if (!drag) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { x0 = null; return; }
+        if (Math.abs(dx) < 8) return;
+        drag = true; try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      const c = card(); if (!c) return;
+      const free = this.canCard(dx < 0 ? 1 : -1); const m = free ? dx : dx * 0.22;
+      c.style.animation = 'none'; c.style.transition = 'none';
+      c.style.transform = 'translateX(' + m + 'px) rotate(' + (m * 0.035) + 'deg)';
+    });
+    const up = () => {
+      if (x0 == null) return; x0 = null;
+      if (!drag) return; drag = false; last = Date.now();
+      const fast = Date.now() - t0 < 260 && Math.abs(dx) > 28;
+      if (Math.abs(dx) > 84 || fast) this.flip(dx < 0 ? 1 : -1, true);
+      else { const c = card(); if (c) { c.style.animation = 'none'; c.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1)'; c.style.transform = ''; setTimeout(() => { c.style.transition = ''; }, 240); } }
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('click', (e) => { if (Date.now() - last < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
   }
   figs() {
     const B = '#3F6BF0', G = '#CFCABD', K = '#23263A', R = '#C8423B', L = '#DCE7FF', W = '#FFFFFF', M = '#5F6172', Y = '#FFE9A8';
@@ -2033,7 +2083,7 @@ class Component extends DCLogic {
         segs: cards.map((x, i) => ({ cls: i < st ? 'done' : i === st ? 'on' : '' })),
         lay1: cards.length - 1 - st >= 1, lay2: cards.length - 1 - st >= 2,
         cardCls: (st % 2 ? 'cinA' : 'cinB') + (s.dir < 0 ? ' rev' : ''),
-        stepNext: () => this.card(1), stepBack: () => this.card(-1),
+        stepNext: () => this.flip(1), stepBack: () => this.flip(-1),
         deckRef: (el) => this.bindDeck(el), hint: st === 0 ? '옆으로 밀어 넘겨요' : '',
         detailChev: s.detailOpen ? 'rotate(180deg)' : 'rotate(0deg)', detailTog: () => this.setState({ detailOpen: !s.detailOpen }), partN: pg.parts.length, leadCls: this.hasMark(s.pid + ':L') ? 'hl' : '', hlLead: hl(s.pid + ':L', pg.lead), easyCls: this.hasMark(s.pid + ':E') ? 'hl' : '', hlEasy: hl(s.pid + ':E', pg.easy), exCls: this.hasMark(s.pid + ':X') ? 'hl' : '', hlEx: hl(s.pid + ':X', pg.ex),
         parts: ((FG) => pg.parts.map((p, i) => ({
