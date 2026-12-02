@@ -291,7 +291,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .dk{position:absolute;top:0;bottom:0;border-radius:28px;background:#fff;border:1px solid #E4E0D6;box-shadow:0 8px 18px rgba(35,38,58,.10)}.dk1{left:14px;right:14px;transform:translateY(11px);background:#EDF2FF;border-color:#D9E2FA}.dk2{left:28px;right:28px;transform:translateY(22px);background:#E1E9FF;border-color:#CFDAF8}
 .cardx{position:relative;flex:1 0 auto;box-sizing:border-box;padding:20px 22px 18px;border-radius:28px;background:#fff;border:1px solid #E9E5DC;box-shadow:0 10px 24px rgba(35,38,58,.12);display:flex;flex-direction:column;overflow:hidden}
 .cardx{will-change:transform;transform-origin:50% 100%}.cmidw{margin:auto 0;display:flex;flex-direction:column;padding-bottom:12px}.cardx>.ck+*{margin-top:auto}.cardx>*:last-child{margin-bottom:auto}.cardx>.cdo{flex:1 1 0;align-items:center;margin-top:0 !important;margin-bottom:0 !important;padding:18px 18px;font-size:16px}.cardx>.cdo+.cdo{margin-top:10px !important}.cardx>.cdo b{font-size:15px;margin-bottom:4px}.cardx>.cdo .cmk{width:34px;height:34px;border-radius:17px;font-size:19px}
-.cardx.cinA{animation:cardInA .3s cubic-bezier(.22,1,.36,1) both}.cardx.cinB{animation:cardInB .3s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinA{animation:cardRevA .3s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinB{animation:cardRevB .3s cubic-bezier(.22,1,.36,1) both}
+.cardx.cinA{animation:cardInA .16s cubic-bezier(.22,1,.36,1) both}.cardx.cinB{animation:cardInB .16s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinA{animation:cardRevA .2s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinB{animation:cardRevB .2s cubic-bezier(.22,1,.36,1) both}
 @keyframes cardInA{from{transform:translateY(11px) scale(.92)}to{transform:none}}@keyframes cardInB{from{transform:translateY(11px) scale(.92)}to{transform:none}}
 @keyframes cardRevA{from{transform:translateX(-120%) rotate(-12deg)}to{transform:none}}@keyframes cardRevB{from{transform:translateX(-120%) rotate(-12deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.cardx{animation:none !important}}
@@ -1538,18 +1538,18 @@ class Component extends DCLogic {
     const swap = () => {
       c.style.cssText = 'visibility:hidden'; this.card(d); this._flip = false;
       const show = () => { const k = this._deck && this._deck.querySelector('.cardx'); if (k) k.style.cssText = ''; c.style.cssText = ''; };
-      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(show)); else show();
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(show); else show();
     };
     if (d > 0) {
       this._flip = true;
-      c.style.animation = 'none'; c.style.transition = 'transform .2s cubic-bezier(.4,0,1,1), opacity .2s linear';
+      c.style.animation = 'none'; c.style.transition = 'transform .13s cubic-bezier(.4,0,1,1), opacity .13s linear';
       c.style.transform = 'translateX(-125%) rotate(-12deg)'; c.style.opacity = '0.2';
-      setTimeout(swap, 190);
+      setTimeout(swap, 105);
     } else if (fromX) {
       this._flip = true;
-      c.style.animation = 'none'; c.style.transition = 'transform .16s ease-out, opacity .16s linear';
+      c.style.animation = 'none'; c.style.transition = 'transform .1s ease-out, opacity .1s linear';
       c.style.transform = 'translateY(11px) scale(.92)'; c.style.opacity = '0.4';
-      setTimeout(swap, 150);
+      setTimeout(swap, 80);
     } else { c.style.cssText = ''; this.card(d); }
   }
   bindDeck(el) {
