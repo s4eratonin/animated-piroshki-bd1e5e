@@ -161,7 +161,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .top .tt{flex:1;min-width:0;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h2{font-size:17px;font-weight:800;line-height:24px}
 .hrow{display:flex;align-items:baseline;justify-content:space-between;margin-top:22px}.myp .hs{margin-top:10px}.myp .bk{width:128px;height:160px}.myp .pill.y{background:#FFE9A8;color:#23263A;font-weight:700}
-.home .hrow{margin-top:30px}.home .hs{margin-top:12px}.home .bk{width:136px;height:164px}.home .today{margin-top:12px !important}.home .hero{margin-top:16px}
+.home .hrow{margin-top:28px}.home .hs{margin-top:10px}.home .bk{width:110px;height:134px;padding:0 16px 10px 10px !important;box-shadow:0 4px 10px rgba(35,38,58,.07)}.home .bk .bt{font-size:13px}.home .bk .go{display:none}.home .hero{margin-top:10px}.home .bub{padding:10px 14px;box-shadow:none}.home .today{margin-top:26px !important;padding:18px 18px 18px !important;border:0 !important;border-radius:24px !important;background:linear-gradient(135deg,#7562E3 0%,#5B45C9 60%,#4C38B5 100%) !important;color:#fff !important;box-shadow:0 12px 26px rgba(91,69,201,.30);text-align:left}.home .today .tsub{color:rgba(255,255,255,.78)}.home .today .bar{background:rgba(255,255,255,.28)}.home .today .bar>span{background:#fff}.tgo{display:flex;align-items:center;justify-content:center;gap:4px;height:46px;margin-top:16px;border-radius:23px;background:#fff;color:#4C38B5;font-size:15px;font-weight:800}
 .more{font-size:12px;color:#5F6172;min-height:44px;margin:-10px 0 !important;padding:0 0 0 12px !important}
 .card{background:#fff;border:1px solid #ECE8DF;border-radius:20px}
 .sb{position:absolute;left:0;top:0;width:100%;height:59px;z-index:60;pointer-events:none}.sbt{position:absolute;left:0;top:19px;width:132px;text-align:center;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#23263A}.sbi{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#0B0B0F}.sbr{position:absolute;right:0;top:21px;width:132px;display:flex;justify-content:center;align-items:center;gap:6px}
@@ -492,19 +492,16 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         </span></span></span>
       </button>
     </div>
-    <div class="hrow"><span class="h2">이어서 학습하기</span></div>
     <button class="today" onClick="{{home.goPractice}}" aria-label="실습 이어서 하기">
-      <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
-        <span class="one" style="flex: 1; min-width: 0; font-size: 12px; line-height: 16px; color: #5F6172"><b style="font-weight: 800; color: #5B45C9">{{home.plabel}}</b> · {{home.pbook}}</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6172" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-      </span>
-      <span class="one" style="display: block; margin-top: 6px; font-size: 17px; font-weight: 800; line-height: 24px; color: #23263A">{{home.ptitle}}</span>
-      <span class="one" style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #5F6172">{{home.psub}}</span>
-      <span class="bar v" style="display: block; height: 5px; border-radius: 3px; margin-top: 14px"><span style="width: {{home.pp2}}%; border-radius: 3px"></span></span>
+      <span class="one" style="display: block; font-size: 13px; line-height: 18px"><b style="font-weight: 800">{{home.plabel}}</b> · {{home.pbook}}</span>
+      <span class="one" style="display: block; margin-top: 8px; font-size: 20px; font-weight: 800; line-height: 28px">{{home.ptitle}}</span>
+      <span class="one tsub" style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px">{{home.psub}}</span>
+      <span class="bar" style="display: block; height: 6px; border-radius: 3px; margin-top: 16px"><span style="width: {{home.pp2}}%; border-radius: 3px"></span></span>
       <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; line-height: 16px">
-        <span class="one" style="flex: 1; min-width: 0; font-weight: 700; color: #5B45C9">{{home.pnudge}}</span>
-        <span style="color: #5F6172">{{home.pcount}}</span>
+        <span class="one" style="flex: 1; min-width: 0; font-weight: 700">{{home.pnudge}}</span>
+        <span class="tsub">{{home.pcount}}</span>
       </span>
+      <span class="tgo">이어서 풀기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
     </button>
     <div class="hrow"><span class="h2">최근 스터디 목록</span><button class="more" onClick="{{nav.dict}}">사전으로 ›</button></div>
     <div class="hs" style="padding-bottom: 6px; gap: 10px">
@@ -516,7 +513,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         </button>
       </sc-for>
     </div>
-    <div class="hrow">
+    <div class="hrow lo">
       <span class="h2">단원별 학습하기</span>
       <button class="more" onClick="{{home.toc}}">전체 목차 ›</button>
     </div>
@@ -2037,7 +2034,7 @@ class Component extends DCLogic {
         pdesc: this.nextTodo() < 0 ? '청첩장을 모두 완성했어요. 책장에서 다시 볼 수 있어요.' : '"' + T[s.bk].b[P[this.nextTodo()].c - 1] + '" 조각을 만들고 있어요.',
         hasNudge: this.nextTodo() >= 0 && !!this.grade(s.credits).G[this.grade(s.credits).k + 1],
         pnudge: this.nextTodo() < 0 ? (s.bk === 'wed' ? '청첩장은 완성해서 책장에 꽂았어요' : '청첩장은 책장에 있어요') : (() => { const g2 = this.grade(s.credits), n2 = g2.G[g2.k + 1]; return n2 ? Math.ceil((n2[1] - s.credits) / 10) + '문제 더 풀면 ' + n2[0] + ' 등급' : ''; })(),
-        study: (s.seen.length ? s.seen.slice(0, 5) : [1, 2, 3]).map((p, i) => ({ t: P[p].t, x: D.chs[P[p].c].s, img: ['/_blob/2229c69ceaff36d094d423e3b2cb88c4', '/_blob/ef7964d6496d6a56366190fcf42e012f', '/_blob/c0da8b57da79574c31de5cb9f0cbffc9', '/_blob/d7e6c2241530bf00d9a39f35d109dbe8'][[16, 21, 24, 11].indexOf(p) >= 0 ? [16, 21, 24, 11].indexOf(p) : p % 4], m: D.chs[P[p].c].r === '서' ? '0' : D.chs[P[p].c].r, cls: i === 0 ? 'cur' : '', go: () => this.openPage(p, 'learn', true) })),
+        study: (s.seen.length ? s.seen.slice(0, 5) : [1, 2, 3]).map((p, i) => ({ t: P[p].t, x: D.chs[P[p].c].s, img: ['/_blob/2229c69ceaff36d094d423e3b2cb88c4', '/_blob/ef7964d6496d6a56366190fcf42e012f', '/_blob/c0da8b57da79574c31de5cb9f0cbffc9', '/_blob/d7e6c2241530bf00d9a39f35d109dbe8'][[16, 21, 24, 11].indexOf(p) >= 0 ? [16, 21, 24, 11].indexOf(p) : p % 4], m: D.chs[P[p].c].r === '서' ? '0' : D.chs[P[p].c].r, cls: '', go: () => this.openPage(p, 'learn', true) })),
         lt: P[s.trackPid].t, lc: D.chs[P[s.trackPid].c].secs[P[s.trackPid].s].st, lp: Math.round(((s.trackPid + 1) / P.length) * 100), ln: s.trackPid + 1, lm: P.length, an: Object.keys(s.ans).length, am: P.length - 1, ap: Math.round((Object.keys(s.ans).length / (P.length - 1)) * 100),
         goLearn: () => this.openPage(s.trackPid, 'learn'),
         pcs: todo < 0 ? '완성' : T[s.bk].b[tc - 1], pc: todo < 0 ? '완성' : D.chs[tc].r + '단원 · ' + T[s.bk].b[tc - 1], pn: pr.n, pm: pr.m, pp: Math.round((pr.n / pr.m) * 100),
