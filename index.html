@@ -167,9 +167,9 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .sb{position:absolute;left:0;top:0;width:100%;height:59px;z-index:60;pointer-events:none}.sbt{position:absolute;left:0;top:19px;width:132px;text-align:center;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;color:#23263A}.sbi{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#0B0B0F}.sbr{position:absolute;right:0;top:21px;width:132px;display:flex;justify-content:center;align-items:center;gap:6px}
 .app{padding-top:59px;box-sizing:border-box}
 .app::after{content:'';position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#23263A;z-index:61;pointer-events:none}
-.nav{padding-bottom:30px;position:relative;flex-shrink:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #E6E2D8;background:#fff}
-.nb{height:52px;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'Nunito','Noto Sans KR',sans-serif;font-size:11px !important;font-weight:600;color:#5A5F6E !important}
-.nb.on{font-weight:900;color:#3F6BF0 !important}
+.nav{padding-bottom:30px;position:relative;flex-shrink:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E6E2D8;background:#fff}
+.nb{height:52px;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px !important;font-weight:700;color:#5A5F6E !important}
+.nb.on{font-weight:800;color:#3F6BF0 !important}.ib.on{color:#3F6BF0}.ib.on svg path:first-child{fill:#3F6BF0}
 .tabs{display:flex;margin-top:4px}
 .tab{flex:1;height:48px;text-align:center !important;font-size:15px !important;color:#5F6172 !important;border-bottom:1px solid #E0DBD0 !important}
 .tab.on{font-weight:800;color:#23263A !important;border-bottom:3px solid #3F6BF0 !important}
@@ -286,6 +286,24 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .bt2{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:800;line-height:26px}
 .stat{margin-top:10px;font-size:12px;color:#5F6172;text-align:center}
 .stat.fr{width:100%;min-height:36px;padding:6px 10px !important;border-radius:10px !important;background:#EFECE4 !important;color:#3B3F54 !important;font-size:12px !important;text-align:center !important}
+.segs{display:flex;gap:4px;margin-top:14px}.segs span{flex:1;height:4px;border-radius:2px;background:#E2DED3;transition:background .2s ease-out}.segs span.done{background:#9DB5F7}.segs span.on{background:#3F6BF0}
+.deck{position:relative;flex:1 1 0 !important;min-height:300px;margin:18px 0 0}.deck,.deck *{touch-action:pan-y}
+.dk{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:28px}.dk1{background:#D5E0FF;transform:rotate(-3deg) translateY(5px)}.dk2{background:#E3DAFB;transform:rotate(3.2deg) translateY(8px)}
+.cardx{position:absolute;left:0;right:0;top:0;bottom:0;box-sizing:border-box;padding:24px 22px 22px;border-radius:28px;background:#fff;box-shadow:0 10px 28px rgba(35,38,58,.10);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.cardx.cinA{animation:cardInA .26s cubic-bezier(.22,1,.36,1) both}.cardx.cinB{animation:cardInB .26s cubic-bezier(.22,1,.36,1) both}.cardx.rev.cinA{animation-name:cardRevA}.cardx.rev.cinB{animation-name:cardRevB}
+@keyframes cardInA{from{opacity:0;transform:translateX(36px) rotate(2deg)}to{opacity:1;transform:none}}@keyframes cardInB{from{opacity:0;transform:translateX(36px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes cardRevA{from{opacity:0;transform:translateX(-36px) rotate(-2deg)}to{opacity:1;transform:none}}@keyframes cardRevB{from{opacity:0;transform:translateX(-36px) rotate(-2deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cardx{animation:none !important}}
+.swh{display:block;height:20px;margin-top:12px;text-align:center;font-size:12px;line-height:20px;color:#8A8D9A}
+.ck{display:block;flex-shrink:0;margin-bottom:12px;font-size:13px;font-weight:800;color:#2F56D8}
+.cbig{display:block !important;width:100%;font-size:21px !important;font-weight:800 !important;line-height:1.5 !important;color:#23263A !important;text-align:left}
+.cmid{display:block !important;width:100%;font-size:17px !important;font-weight:500 !important;line-height:1.7 !important;color:#23263A !important;text-align:left}
+.cimg{width:84px;height:84px;object-fit:contain;margin:auto 0 0 auto;flex-shrink:0}
+.cdo{display:flex;gap:12px;padding:16px;border-radius:18px;background:#EAF1FF;font-size:15px;line-height:1.6;color:#3B3F54}.cdo+.cdo{margin-top:10px}.cdo.no{background:#F3F1EB}.cdo b{display:block;font-size:14px;font-weight:800;color:#2F56D8;margin-bottom:2px}.cdo.no b{color:#3B3F54}
+.cmk{width:28px;height:28px;flex-shrink:0;border-radius:14px;background:#3F6BF0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}.cdo.no .cmk{background:#8A8D9A}
+.cardx .part{display:block;margin-top:0}.cardx .ph{font-size:20px;font-weight:800;line-height:1.4}.cardx .pb{margin-top:10px !important;font-size:16px !important;line-height:1.7 !important}.cardx .figc{margin-top:16px;background:#F8F7F3;border-color:#F0EDE5}
+.cend{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}.cnav{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between}.cardx .chip{align-self:center !important;margin-top:18px !important}.cardx .memo{margin-top:18px}.cend img{width:96px;height:96px;object-fit:contain}
+.app.big .cbig{font-size:23px !important}.app.big .cmid{font-size:19px !important}.app.big .cardx .pb{font-size:18px !important}
 .easy{margin-top:16px !important;padding:16px 18px !important;border-radius:18px !important;background:#EAF1FF !important;color:#23263A;font-size:17px;font-weight:700;line-height:1.55}
 .eh{display:block;font-size:13px;font-weight:800;margin-bottom:4px;color:#2F56D8}
 .exc{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:0 2px;font-size:15px;line-height:1.65}
@@ -459,7 +477,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
   <div class="scr home" style="padding: 8px 20px 8px; overflow: hidden">
     <div style="height: 44px; display: flex; align-items: center; justify-content: space-between">
       <span class="eng" style="font-size: 18px; letter-spacing: 0.6px">UXTIONARY</span>
-      <span style="display: flex; align-items: center; margin-right: -12px"><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></span>
+      <span style="display: flex; align-items: center; margin-right: -12px"><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib {{nav.c2}}" onClick="{{nav.marks}}" aria-label="북마크"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10v14l-5-3.8L5 21V7z"></path><path d="M9 3.5h10V17"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></span>
     </div>
     <div class="hero">
       <span class="bub">
@@ -520,7 +538,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
       <span class="crumb">{{dict.crumb}}</span>
       <span class="bt2"><span class="one">{{pg.t}}</span><span aria-hidden="true" style="display: flex; transition: transform .2s ease-out; transform: {{dict.chev}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></span>
     </button>
-    <button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button>
+    <button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib {{nav.c2}}" onClick="{{nav.marks}}" aria-label="북마크"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10v14l-5-3.8L5 21V7z"></path><path d="M9 3.5h10V17"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button>
   </div>
   <div class="scr" id="dscr" ref="{{dict.scrRef}}">
     <div class="seg" role="tablist">
@@ -543,22 +561,33 @@ a{color:#2F56D8}a:hover{color:#2443AE}
           <sc-if value="{{dict.bmOff}}" hint-placeholder-val="{{true}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#23263A" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21V3z"></path></svg></sc-if>
         </button>
       </div>
-      <sc-if value="{{dict.showLead}}" hint-placeholder-val="{{false}}">
-        <button class="lead" onClick="{{dict.hlLead}}" style="display: block; width: 100%"><span class="{{dict.leadCls}}">{{pg.lead}}</span></button>
-      </sc-if>
-      <sc-if value="{{dict.hasEx}}" hint-placeholder-val="{{true}}">
-        <button class="easy hbtn" onClick="{{dict.hlEasy}}" style="font-size: 17px; font-weight: 700; line-height: 1.55"><span class="eh">쉽게 말하면</span><span class="{{dict.easyCls}}">{{pg.easy}}</span></button>
-        <div class="exc"><img class="mm" src="{{dict.exImg}}" alt=""><span style="flex: 1; min-width: 0"><span class="eh">예를 들면</span><button class="hbtn" onClick="{{dict.hlEx}}" style="font-size: 15px; line-height: 1.65"><span class="{{dict.exCls}}">{{pg.ex}}</span></button></span></div>
-        <div class="dd">
-          <div class="do"><span class="eh">○ 이렇게</span><span>{{pg.good}}</span></div>
-          <div class="dont"><span class="eh">× 이렇게는 말고</span><span>{{pg.bad}}</span></div>
-        </div>
-      </sc-if>
-      <sc-if value="{{dict.sN}}" hint-placeholder-val="{{false}}"><div class="lech" style="margin-top: 18px; padding-top: 0; border-top: 0"><b>강의 내용 {{dict.stepN}} / {{dict.partN}}</b><span>문장을 눌러 형광펜을 칠해 보세요</span></div></sc-if>
-      <sc-if value="{{dict.detail}}" hint-placeholder-val="{{true}}">
-      <sc-for list="{{dict.parts}}" as="pt" hint-placeholder-count="3">
+      <div class="segs" role="progressbar" aria-label="{{dict.stepLabel}}" aria-valuenow="{{dict.stepNow}}" aria-valuemin="1" aria-valuemax="{{dict.cardN}}"><sc-for list="{{dict.segs}}" as="g" hint-placeholder-count="5"><span class="{{g.cls}}"></span></sc-for></div>
+      <div class="deck" ref="{{dict.deckRef}}">
+        <sc-if value="{{dict.lay2}}" hint-placeholder-val="{{true}}"><span class="dk dk2" aria-hidden="true"></span></sc-if>
+        <sc-if value="{{dict.lay1}}" hint-placeholder-val="{{true}}"><span class="dk dk1" aria-hidden="true"></span></sc-if>
+        <div class="cardx {{dict.cardCls}}">
+          <sc-if value="{{dict.cEasy}}" hint-placeholder-val="{{true}}">
+            <span class="ck">쉽게 말하면</span>
+            <button class="hbtn cbig" onClick="{{dict.hlEasy}}"><span class="{{dict.easyCls}}">{{pg.easy}}</span></button>
+            <img class="cimg mm" src="{{dict.exImg}}" alt="">
+          </sc-if>
+          <sc-if value="{{dict.cLead}}" hint-placeholder-val="{{false}}">
+            <span class="ck">한눈에 보면</span>
+            <button class="hbtn cmid" onClick="{{dict.hlLead}}"><span class="{{dict.leadCls}}">{{pg.lead}}</span></button>
+          </sc-if>
+          <sc-if value="{{dict.cEx}}" hint-placeholder-val="{{false}}">
+            <span class="ck">예를 들면</span>
+            <button class="hbtn cmid" onClick="{{dict.hlEx}}"><span class="{{dict.exCls}}">{{pg.ex}}</span></button>
+          </sc-if>
+          <sc-if value="{{dict.cDd}}" hint-placeholder-val="{{false}}">
+            <span class="ck">이렇게 쓴다</span>
+            <div class="cdo"><span class="cmk">○</span><span><b>이렇게</b>{{pg.good}}</span></div>
+            <div class="cdo no"><span class="cmk">×</span><span><b>이렇게는 말고</b>{{pg.bad}}</span></div>
+          </sc-if>
+          <sc-if value="{{dict.cPart}}" hint-placeholder-val="{{false}}">
+            <span class="ck">강의 내용 {{dict.stepN}} / {{dict.partN}}</span>
+            <sc-for list="{{dict.parts}}" as="pt" hint-placeholder-count="3">
         <div class="part" id="{{pt.id}}">
-          <span class="num eng">{{pt.n}}</span>
           <div style="flex: 1; min-width: 0">
             <span class="ph">{{pt.h}}</span>
             <sc-if value="{{pt.hasB}}" hint-placeholder-val="{{true}}">
@@ -577,9 +606,14 @@ a{color:#2F56D8}a:hover{color:#2443AE}
           </div>
         </div>
       </sc-for>
-      </sc-if>
-
-      <sc-if value="{{dict.memoShow}}" hint-placeholder-val="{{false}}">
+          </sc-if>
+          <sc-if value="{{dict.cEnd}}" hint-placeholder-val="{{false}}">
+            <div class="cend">
+              <img class="mm" src="/_blob/2094e444d8c4aa4a70885eba784dea4d" alt="">
+              <span class="cbig" style="text-align: center">카드 {{dict.readN}}장, 다 읽었어요</span>
+              <span class="rs" style="text-align: center">{{dict.endSub}}</span>
+            </div>
+            <sc-if value="{{dict.memoShow}}" hint-placeholder-val="{{false}}">
         <div class="memo">
           <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; margin-bottom: 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-5 6H5V4z"></path><path d="M14 20v-6h5"></path></svg> 내 메모</span>
           <span>{{dict.memoText}}</span>
@@ -597,8 +631,13 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         <button class="chip" onClick="{{dict.memoEdit}}" style="align-self: flex-start; margin-top: 22px; height: 44px; background: #EFECE4 !important; border-color: #EFECE4 !important; color: #23263A !important; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-5 6H5V4z"></path><path d="M14 20v-6h5"></path></svg> 메모 추가</button>
       </sc-if>
 
-      <div style="display: flex; justify-content: space-between; margin-top: 18px"><button class="lnk" onClick="{{dict.prev}}" style="text-decoration: none; color: #5F6172 !important">‹ 이전 개념</button><button class="lnk" onClick="{{dict.next}}" style="text-decoration: none; color: #5F6172 !important">다음 개념 ›</button></div>
-      <div style="height: 96px"></div>
+      
+            <div class="cnav"><button class="lnk" onClick="{{dict.prev}}" style="text-decoration: none; color: #5F6172 !important">‹ 이전 개념</button><button class="lnk" onClick="{{dict.next}}" style="text-decoration: none; color: #2F56D8 !important; font-weight: 700">다음 개념 ›</button></div>
+          </sc-if>
+        </div>
+      </div>
+      <span class="swh">{{dict.hint}}</span>
+      <div style="height: 46px"></div>
     </sc-if>
 
     <sc-if value="{{dict.noQuiz}}" hint-placeholder-val="{{false}}">
@@ -727,15 +766,15 @@ a{color:#2F56D8}a:hover{color:#2443AE}
       </div>
       </sc-if>
 
-  <sc-if value="{{dict.showCta}}" hint-placeholder-val="{{true}}">
+  <sc-if value="{{dict.showPg}}" hint-placeholder-val="{{true}}">
     <div class="ctawrap">
       <div class="pgr">
         <span class="pgn">
-          <button class="pgb {{dict.backCls}}" onClick="{{dict.stepBack}}" aria-label="앞 장으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+          <button class="pgb {{dict.backCls}}" onClick="{{dict.stepBack}}" aria-label="앞 카드로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
           <span class="pgt" aria-label="{{dict.stepLabel}}">{{dict.stepLabel}}</span>
-          <button class="pgb {{dict.fwdCls}}" onClick="{{dict.stepNext}}" aria-label="다음 장으로"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+          <button class="pgb {{dict.fwdCls}}" onClick="{{dict.stepNext}}" aria-label="다음 카드로"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
         </span>
-        <button class="cta" onClick="{{dict.toPractice}}" style="flex: 1; min-width: 0; height: 48px; font-size: 15px !important; gap: 4px">이 개념 실습하기 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+        <sc-if value="{{dict.showCta}}" hint-placeholder-val="{{true}}"><button class="cta" onClick="{{dict.toPractice}}" style="flex: 1; min-width: 0; height: 48px; font-size: 15px !important; gap: 4px">이 개념 실습하기 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></sc-if>
       </div>
     </div>
   </sc-if>
@@ -743,7 +782,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 
 <!-- ═════════ BOOKMARKS ═════════ -->
 <sc-if value="{{v.marks}}" hint-placeholder-val="{{false}}">
-  <div class="band"><button class="thumb" onClick="{{nav.home}}" aria-label="홈으로"><span class="tpk"><span class="tlk"><img src="{{me.img}}" alt=""><img class="tbl" src="{{me.blink}}" alt="" aria-hidden="true"></span></span></button><span class="btitle eng">Bookmarks</span><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></div>
+  <div class="band"><button class="thumb" onClick="{{nav.home}}" aria-label="홈으로"><span class="tpk"><span class="tlk"><img src="{{me.img}}" alt=""><img class="tbl" src="{{me.blink}}" alt="" aria-hidden="true"></span></span></button><span class="btitle" style="font-weight: 800">북마크</span><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib {{nav.c2}}" onClick="{{nav.marks}}" aria-label="북마크"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10v14l-5-3.8L5 21V7z"></path><path d="M9 3.5h10V17"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></div>
   <div class="scr">
     <div class="tabs">
       <sc-for list="{{mk.tabs}}" as="t" hint-placeholder-count="4">
@@ -790,7 +829,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 
 <!-- ═════════ COMMUNITY ═════════ -->
 <sc-if value="{{v.comm}}" hint-placeholder-val="{{false}}">
-  <div class="band"><button class="thumb" onClick="{{nav.home}}" aria-label="홈으로"><span class="tpk"><span class="tlk"><img src="{{me.img}}" alt=""><img class="tbl" src="{{me.blink}}" alt="" aria-hidden="true"></span></span></button><span class="btitle eng">Community</span><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></div>
+  <div class="band"><button class="thumb" onClick="{{nav.home}}" aria-label="홈으로"><span class="tpk"><span class="tlk"><img src="{{me.img}}" alt=""><img class="tbl" src="{{me.blink}}" alt="" aria-hidden="true"></span></span></button><span class="btitle" style="font-weight: 800">커뮤니티</span><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib {{nav.c2}}" onClick="{{nav.marks}}" aria-label="북마크"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10v14l-5-3.8L5 21V7z"></path><path d="M9 3.5h10V17"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></div>
   <div class="scr">
     <div class="tabs">
       <button class="tab {{cm.fCls}}" onClick="{{cm.toFriends}}">친구</button>
@@ -881,8 +920,8 @@ a{color:#2F56D8}a:hover{color:#2443AE}
   <span class="glow" aria-hidden="true" style="left: 180px; top: 10px; width: 230px; height: 200px; background: #E3D6FF; filter: blur(60px); opacity: 0.8"></span>
   <div class="scr myp" style="overflow: hidden">
     <div style="height: 44px; margin-top: 4px; display: flex; align-items: center; justify-content: space-between">
-      <span class="eng" style="font-size: 20px; letter-spacing: 0.3px">My Page</span>
-      <span style="display: flex; margin-right: -12px"><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></span>
+      <span style="font-size: 19px; font-weight: 800">마이페이지</span>
+      <span style="display: flex; margin-right: -12px"><button class="ib" onClick="{{openSearch}}" aria-label="검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button><button class="ib {{nav.c2}}" onClick="{{nav.marks}}" aria-label="북마크"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10v14l-5-3.8L5 21V7z"></path><path d="M9 3.5h10V17"></path></svg></button><button class="ib" onClick="{{openNotif}}" aria-label="알림"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17z"></path><path d="M10 21h4"></path></svg><sc-if value="{{bellDot}}" hint-placeholder-val="{{true}}"><span class="dot" aria-hidden="true"></span></sc-if></button></span>
     </div>
     <div style="margin-top: 6px; display: flex; align-items: center; gap: 14px">
       <span class="av {{my.g}}" style="width: 64px; height: 64px; border-radius: 32px; border-width: 3px"><img class="mm" src="{{my.gimg}}" alt="" style="width: 52px; height: 52px; margin: 0"></span>
@@ -1289,11 +1328,10 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 <!-- ═════════ NAV ═════════ -->
 <sc-if value="{{v.nav}}" hint-placeholder-val="{{true}}">
   <div class="nav">
-    <button class="nb {{nav.c0}}" onClick="{{nav.home}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l8-6.5 8 6.5V20H4v-9.5z"></path><path d="M10 20v-5h4v5"></path></svg><span>Home</span></button>
-    <button class="nb {{nav.c1}}" onClick="{{nav.dict}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><path d="M5 15h14"></path></svg><span>Uxtionary</span></button>
-    <button class="nb {{nav.c2}}" onClick="{{nav.marks}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4V4z"></path></svg><span>Bookmarks</span></button>
-    <button class="nb {{nav.c3}}" onClick="{{nav.comm}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c0-3 3-5 6-5s6 2 6 5"></path><circle cx="17" cy="8" r="2.5"></circle><path d="M16.5 14c2.8 0 4.5 1.8 4.5 4.5"></path></svg><span>Community</span></button>
-    <button class="nb {{nav.c4}}" onClick="{{nav.my}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg><span>My Page</span></button>
+    <button class="nb {{nav.c0}}" onClick="{{nav.home}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l8-6.5 8 6.5V20H4v-9.5z"></path><path d="M10 20v-5h4v5"></path></svg><span>홈</span></button>
+    <button class="nb {{nav.c1}}" onClick="{{nav.dict}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><path d="M5 15h14"></path></svg><span>사전</span></button>
+    <button class="nb {{nav.c3}}" onClick="{{nav.comm}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c0-3 3-5 6-5s6 2 6 5"></path><circle cx="17" cy="8" r="2.5"></circle><path d="M16.5 14c2.8 0 4.5 1.8 4.5 4.5"></path></svg><span>커뮤니티</span></button>
+    <button class="nb {{nav.c4}}" onClick="{{nav.my}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg><span>마이</span></button>
   </div>
 </sc-if>
 
@@ -1467,6 +1505,26 @@ class Component extends DCLogic {
     return S;
   }
 
+  cards(pg) {
+    const c = [];
+    if (pg.easy) c.push({ k: 'easy' }, { k: 'ex' }, { k: 'dd' }); else if (pg.lead) c.push({ k: 'lead' });
+    pg.parts.forEach((p, i) => c.push({ k: 'part', i: i }));
+    c.push({ k: 'end' });
+    return c;
+  }
+  card(d) {
+    const s = this.state; if (s.view !== 'dict' || s.mode !== 'learn' || s.pk) return;
+    const n = this.cards(this.d().pages[s.pid]).length, to = Math.min(s.step, n - 1) + d;
+    if (to < 0 || to > n - 1) return;
+    this.setState({ step: to, dir: d, memoOpen: false });
+  }
+  bindDeck(el) {
+    if (!el || el.__deck) return; el.__deck = true;
+    let x0 = null, y0 = 0;
+    el.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; });
+    const up = (e) => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) this.card(dx < 0 ? 1 : -1); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { x0 = null; });
+  }
   figs() {
     const B = '#3F6BF0', G = '#CFCABD', K = '#23263A', R = '#C8423B', L = '#DCE7FF', W = '#FFFFFF', M = '#5F6172', Y = '#FFE9A8';
     const r = (x, y, w, h, bg, rad, bd) => ({ x: x, y: y, w: w, h: h, bg: bg || 'transparent', r: rad || 0, bd: bd || '0', t: '', fs: 11, fw: 400, col: K, al: 'left', lh: h });
@@ -1796,7 +1854,7 @@ class Component extends DCLogic {
   openPage(pid, mode, solo, focus, fromSearch) {
     if (this.state.bk === 'cafe' && mode === 'practice' && !solo && pid > 6) solo = true;
     const seen = [pid].concat(this.state.seen.filter((x) => x !== pid)).slice(0, 6);
-    this.setState({ view: 'dict', stack: [], pk: null, pid: pid, mode: mode || 'learn', solo: !!solo, focus: null, step: focus == null ? 0 : focus + 1, memoOpen: false, detailOpen: focus != null, intro: mode === 'practice' && this.state.introShown ? false : this.state.intro, introShown: this.state.introShown || mode === 'practice', seen: seen, lastLearn: (mode || 'learn') === 'learn' ? { pid: pid, solo: !!solo } : this.state.lastLearn, fromSearch: fromSearch === true ? 'search' : (fromSearch || false), trackPid: !solo && (mode || 'learn') === 'learn' ? Math.max(this.state.trackPid, pid) : this.state.trackPid });
+    this.setState({ view: 'dict', stack: [], pk: null, pid: pid, mode: mode || 'learn', solo: !!solo, focus: null, step: focus == null ? 0 : focus + ((pp) => (pp.easy ? 3 : pp.lead ? 1 : 0))(this.d().pages[pid]), dir: 1, memoOpen: false, detailOpen: focus != null, intro: mode === 'practice' && this.state.introShown ? false : this.state.intro, introShown: this.state.introShown || mode === 'practice', seen: seen, lastLearn: (mode || 'learn') === 'learn' ? { pid: pid, solo: !!solo } : this.state.lastLearn, fromSearch: fromSearch === true ? 'search' : (fromSearch || false), trackPid: !solo && (mode || 'learn') === 'learn' ? Math.max(this.state.trackPid, pid) : this.state.trackPid });
     this.toTop(focus);
   }
   openPost(id) {
@@ -1945,26 +2003,36 @@ class Component extends DCLogic {
       };
       const memo = s.marks.find((m) => m.key === 'm' + s.pid);
       const step = (d) => () => this.openPage((s.pid + d + P.length) % P.length, 'learn', s.solo);
+      const cards = this.cards(pg); const st = Math.min(s.step, cards.length - 1); const cur = cards[st];
       out.dict = {
-        crumb: this.crumb(pg), exImg: ['/_blob/459a712630c64bf3363d5dfaa6de2053', '/_blob/2094e444d8c4aa4a70885eba784dea4d', '/_blob/7da47b16ce8b7ba2ba1f6ec7ac514106'][s.pid % 3], hasEx: !!pg.easy && s.step === 0, isFree: s.solo && learn, isTrack: !s.solo && learn, trackN: s.trackPid + 1, total: P.length, toTrack: () => this.openPage(s.trackPid, 'learn'), fromSearch: s.fromSearch === 'search', toSearch: () => this.go('search'), fromBook: s.fromSearch === 'book', toBook: () => this.go('book'), bigCls: s.set.c ? 'big' : '', intro: !learn && has && s.intro, introOk: () => this.setState({ intro: false }),
+        crumb: this.crumb(pg), exImg: ['/_blob/459a712630c64bf3363d5dfaa6de2053', '/_blob/2094e444d8c4aa4a70885eba784dea4d', '/_blob/7da47b16ce8b7ba2ba1f6ec7ac514106'][s.pid % 3],  isFree: s.solo && learn, isTrack: !s.solo && learn, trackN: s.trackPid + 1, total: P.length, toTrack: () => this.openPage(s.trackPid, 'learn'), fromSearch: s.fromSearch === 'search', toSearch: () => this.go('search'), fromBook: s.fromSearch === 'book', toBook: () => this.go('book'), bigCls: s.set.c ? 'big' : '', intro: !learn && has && s.intro, introOk: () => this.setState({ intro: false }),
         openPicker: () => this.setState({ pk: s.pk ? null : { c: pg.c, s: pg.s } }), chev: s.pk ? 'rotate(180deg)' : 'rotate(0deg)', pkLabel: s.pk ? '목차 닫기' : '목차 열기',
-        learn: learn, quiz: !learn && has, noQuiz: !learn && !has, showCta: learn && has && !s.pk,
+        learn: learn, quiz: !learn && has, noQuiz: !learn && !has, showCta: has, showPg: learn && !s.pk,
         learnCls: learn ? 'on' : '', pracCls: learn ? '' : 'on',
         scrRef: (el) => { if (el) this._scr = el; },
-        toLearn: () => { this.setState({ mode: 'learn', focus: null, step: 0, lastLearn: { pid: s.pid, solo: s.solo } }); this.toTop(); },
+        toLearn: () => { this.setState({ mode: 'learn', focus: null, step: 0, dir: 1, lastLearn: { pid: s.pid, solo: s.solo } }); this.toTop(); },
         toPractice: () => { this.setState({ mode: 'practice', focus: null, intro: s.introShown ? false : s.intro, introShown: true }); this.toTop(); },
         bmOn: this.hasMark('' + s.pid), bmOff: !this.hasMark('' + s.pid),
         toggleBm: () => {
           const on = this.toggleMark({ type: '북마크', key: '' + s.pid, pid: s.pid, text: '', kind: '이론', date: '오늘' });
           this.say(on ? '북마크에 저장했어요' : '북마크에서 뺐어요');
         },
-        showLead: !!pg.lead && !pg.easy && s.step === 0, detail: true, sN: s.step > 0, stepN: s.step, stepLabel: (s.step + 1) + ' / ' + (pg.parts.length + 1), notLast: s.step < pg.parts.length, isLast: s.step >= pg.parts.length, backCls: s.step === 0 ? 'off' : '', fwdCls: s.step >= pg.parts.length ? 'off' : '', dots: [0].concat(pg.parts.map((x, i) => i + 1)).map((i) => ({ cls: i === s.step ? 'on' : '' })), stepNext: () => { if (s.step < pg.parts.length) { this.setState({ step: s.step + 1 }); this.toTop(); } }, stepBack: () => { if (s.step > 0) { this.setState({ step: s.step - 1 }); this.toTop(); } }, detailChev: s.detailOpen ? 'rotate(180deg)' : 'rotate(0deg)', detailTog: () => this.setState({ detailOpen: !s.detailOpen }), partN: pg.parts.length, leadCls: this.hasMark(s.pid + ':L') ? 'hl' : '', hlLead: hl(s.pid + ':L', pg.lead), easyCls: this.hasMark(s.pid + ':E') ? 'hl' : '', hlEasy: hl(s.pid + ':E', pg.easy), exCls: this.hasMark(s.pid + ':X') ? 'hl' : '', hlEx: hl(s.pid + ':X', pg.ex),
+        cEasy: cur.k === 'easy', cEx: cur.k === 'ex', cDd: cur.k === 'dd', cLead: cur.k === 'lead', cPart: cur.k === 'part', cEnd: cur.k === 'end',
+        stepN: cur.k === 'part' ? cur.i + 1 : 0, stepNow: st + 1, cardN: cards.length, readN: cards.length - 1, stepLabel: (st + 1) + ' / ' + cards.length,
+        endSub: has ? '읽은 건 한 문제로 확인해 보세요' : '다음 개념으로 넘어가 보세요',
+        backCls: st === 0 ? 'off' : '', fwdCls: st >= cards.length - 1 ? 'off' : '',
+        segs: cards.map((x, i) => ({ cls: i < st ? 'done' : i === st ? 'on' : '' })),
+        lay1: cards.length - 1 - st >= 1, lay2: cards.length - 1 - st >= 2,
+        cardCls: (st % 2 ? 'cinA' : 'cinB') + (s.dir < 0 ? ' rev' : ''),
+        stepNext: () => this.card(1), stepBack: () => this.card(-1),
+        deckRef: (el) => this.bindDeck(el), hint: st === 0 ? '카드를 옆으로 밀어 넘겨요' : '',
+        detailChev: s.detailOpen ? 'rotate(180deg)' : 'rotate(0deg)', detailTog: () => this.setState({ detailOpen: !s.detailOpen }), partN: pg.parts.length, leadCls: this.hasMark(s.pid + ':L') ? 'hl' : '', hlLead: hl(s.pid + ':L', pg.lead), easyCls: this.hasMark(s.pid + ':E') ? 'hl' : '', hlEasy: hl(s.pid + ':E', pg.easy), exCls: this.hasMark(s.pid + ':X') ? 'hl' : '', hlEx: hl(s.pid + ':X', pg.ex),
         parts: ((FG) => pg.parts.map((p, i) => ({
           id: 'part' + i, n: i + 1, h: p.h, b: p.b, hasB: !!p.b,
           hasFig: !!(FG && FG.at === i), fa: FG && FG.at === i ? FG.a : [], fb: FG && FG.at === i ? FG.b : [], fac: FG ? FG.ac : '', fbc: FG ? FG.bc : '',
           cls: this.hasMark(s.pid + ':' + i) ? 'hl' : '', hl: hl(s.pid + ':' + i, p.b),
           subs: p.subs.map((x, j) => ({ h: x.h, b: x.b, cls: this.hasMark(s.pid + ':' + i + ':' + j) ? 'hl' : '', hl: hl(s.pid + ':' + i + ':' + j, x.b) }))
-        })).filter((x, i) => i === s.step - 1))(this.figs()[s.pid]),
+        })).filter((x, i) => cur.k === 'part' && i === cur.i))(this.figs()[s.pid]),
         memoShow: !!memo && !s.memoOpen, memoText: memo ? memo.text : '', memoOpen: s.memoOpen, memoAdd: !memo && !s.memoOpen,
         memoDraft: s.memoDraft,
         memoEdit: () => this.setState({ memoOpen: true, memoDraft: memo ? memo.text : '' }),
