@@ -303,7 +303,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .cdo{display:flex;gap:12px;padding:16px;border-radius:18px;background:#EAF1FF;font-size:15px;line-height:1.6;color:#3B3F54}.cdo+.cdo{margin-top:10px}.cdo.no{background:#F3F1EB}.cdo b{display:block;font-size:13px;font-weight:800;color:#2F56D8;margin-bottom:2px}.cdo.no b{color:#3B3F54}
 .cmk{width:28px;height:28px;flex-shrink:0;border-radius:14px;background:#3F6BF0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}.cdo.no .cmk{background:#8A8D9A}
 .cardx .part{display:block;margin-top:0}.cardx .ph{font-size:20px;font-weight:800;line-height:1.4}.cardx .pb{margin-top:12px !important;font-size:17px !important;line-height:1.75 !important}.cardx .figc{margin-top:14px;padding:10px 6px 8px;background:#F8F7F3;border-color:#F0EDE5;flex-shrink:0}
-.cend{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:28px;height:24px}.cnav .lnk{flex-shrink:0;font-size:13px !important;text-decoration:none !important;color:#5F6172 !important}.cardx .chip{align-self:center !important;margin-top:18px !important}.cardx .memo{margin-top:18px}.cend img{width:96px;height:96px;object-fit:contain}
+.cend{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:34px;height:24px}.cnav .lnk{flex-shrink:0;font-size:13px !important;text-decoration:none !important;color:#5F6172 !important}.cardx .chip{align-self:center !important;margin-top:18px !important}.cardx .memo{margin-top:18px}.cend img{width:96px;height:96px;object-fit:contain}
 .app.big .cbig{font-size:20px !important}.app.big .cmid{font-size:19px !important}.app.big .cardx .pb{font-size:18px !important}
 .easy{margin-top:16px !important;padding:16px 18px !important;border-radius:18px !important;background:#EAF1FF !important;color:#23263A;font-size:17px;font-weight:700;line-height:1.55}
 .eh{display:block;font-size:13px;font-weight:800;margin-bottom:4px;color:#2F56D8}
@@ -644,7 +644,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         </div>
       </div>
       <div class="cnav"><button class="lnk" onClick="{{dict.prev}}">‹ 이전 개념</button><span class="swh">{{dict.hint}}</span><button class="lnk" onClick="{{dict.next}}">다음 개념 ›</button></div>
-      <div style="height: 40px"></div>
+      <div style="height: 46px"></div>
     </sc-if>
 
     <sc-if value="{{dict.noQuiz}}" hint-placeholder-val="{{false}}">
@@ -774,7 +774,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
       </sc-if>
 
   <sc-if value="{{dict.showPg}}" hint-placeholder-val="{{true}}">
-    <div class="ctawrap">
+    <div class="ctawrap" style="padding-top: 6px; background: #F6F4EF">
       <div class="pgr">
         <span class="pgn">
           <button class="pgb {{dict.backCls}}" onClick="{{dict.stepBack}}" aria-label="앞 카드로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
