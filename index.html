@@ -1574,7 +1574,8 @@ class Component extends DCLogic {
     return S;
   }
 
-  saveGuided(g) { try { localStorage.setItem('uxt_guided', JSON.stringify(g)); } catch (e) {} this.setState({ guided: g, gkey: '', gstep: 0 }); }
+  saveGuided(g) { this.setState({ guided: g, gkey: '', gstep: 0 }); }
+  gReset() { const g = this.state.guided || {}; return { guided: g.all ? g : {}, gkey: '', gstep: 0 }; }
   guides() {
     return {
       home: [
@@ -1951,7 +1952,7 @@ class Component extends DCLogic {
     const mk = (type, key, p, text, kind, date) => ({ type: type, key: key, pid: p, text: text || '', kind: kind, date: date });
     const cz = pid('일관성과 표준'), px = pid('근접성'), fi = pid('피츠의 법칙'), hi = pid('힉의 법칙'), ch = pid('청킹'), mm = pid('멘탈 모델'), ut = pid('사용성 테스트');
     return {
-      guided: (() => { try { if (typeof navigator !== 'undefined' && navigator.webdriver) return { all: true }; return JSON.parse(localStorage.getItem('uxt_guided') || '{}'); } catch (e) { return {}; } })(), gkey: '', gstep: 0,
+      guided: (() => { try { if (typeof navigator !== 'undefined' && navigator.webdriver) return { all: true }; return {}; } catch (e) { return {}; } })(), gkey: '', gstep: 0,
       view: 'home', stack: [], run: 0, boing: 0, cmp: '', fview: null, detailOpen: false,
       pid: cz, mode: 'learn', solo: false, focus: null, step: 0, pk: null,
       ans: ans, sans: {}, paid: {}, lab: { pid: '', v: null }, labRes: { pid: '', r: null }, trackPid: cz, lastLearn: { pid: cz, solo: false },
@@ -2033,16 +2034,17 @@ class Component extends DCLogic {
     };
     setTimeout(go, 0); setTimeout(go, 80);
   }
-  tab(v) { this.setState({ view: v, stack: [], pk: null, focus: null }); }
-  go(v, patch) { this.setState(Object.assign({ view: v, stack: this.state.stack.concat([this.state.view]), pk: null }, patch || {})); }
+  tab(v) { this.setState(Object.assign({ view: v, stack: [], pk: null, focus: null }, this.gReset())); }
+  go(v, patch) { this.setState(Object.assign({ view: v, stack: this.state.stack.concat([this.state.view]), pk: null }, this.gReset(), patch || {})); }
   back() {
     const st = this.state.stack.slice();
     const v = st.pop() || 'home';
-    this.setState({ view: v, stack: st });
+    this.setState(Object.assign({ view: v, stack: st }, this.gReset()));
   }
   openPage(pid, mode, solo, focus, fromSearch) {
     if (this.state.bk === 'cafe' && mode === 'practice' && !solo && pid > 6) solo = true;
     const seen = [pid].concat(this.state.seen.filter((x) => x !== pid)).slice(0, 6);
+    this.setState(this.gReset());
     this.setState({ view: 'dict', stack: [], pk: null, pid: pid, mode: mode || 'learn', solo: !!solo, focus: null, step: focus == null ? 0 : focus + ((pp) => (pp.easy ? 2 : pp.lead ? 1 : 0))(this.d().pages[pid]), dir: 1, memoOpen: false, memoPanel: false, hlMode: false, detailOpen: focus != null, intro: mode === 'practice' && this.state.introShown ? false : this.state.intro, introShown: this.state.introShown || mode === 'practice', seen: seen, lastLearn: (mode || 'learn') === 'learn' ? { pid: pid, solo: !!solo } : this.state.lastLearn, fromSearch: fromSearch === true ? 'search' : (fromSearch || false), trackPid: !solo && (mode || 'learn') === 'learn' ? Math.max(this.state.trackPid, pid) : this.state.trackPid });
     this.toTop(focus);
   }
@@ -2106,7 +2108,7 @@ class Component extends DCLogic {
     const nav = {};
     tabs.forEach((k, i) => { nav['c' + i] = s.view === k ? 'on' : ''; nav[k] = () => this.tab(k); });
     nav.marks = () => { if (s.view !== 'marks') this.go('marks'); };
-    nav.dict = () => { if (s.introShown && s.intro) this.setState({ intro: false }); const ll = s.lastLearn || { pid: s.pid, solo: s.solo }; this.setState({ view: 'dict', stack: [], pk: null, focus: null, mode: 'learn', pid: ll.pid, solo: ll.solo, fromSearch: false, memoOpen: false }); this.toTop(); };
+    nav.dict = () => { if (s.introShown && s.intro) this.setState({ intro: false }); const ll = s.lastLearn || { pid: s.pid, solo: s.solo }; this.setState(Object.assign({ view: 'dict', stack: [], pk: null, focus: null, mode: 'learn', pid: ll.pid, solo: ll.solo, fromSearch: false, memoOpen: false }, this.gReset())); this.toTop(); };
     const pg = P[s.pid];
     const out = {
       v: v, nav: nav, pg: pg, toast: s.toast || '', bigCls: s.set.c ? 'big' : '', me: (() => { const k = this.grade(s.credits).k, bl = { 1: '/_blob/b1b1b1b1b1b1b1b1b1b1b1b1b1b1b101', 2: '/_blob/b1b1b1b1b1b1b1b1b1b1b1b1b1b1b102', 4: '/_blob/b1b1b1b1b1b1b1b1b1b1b1b1b1b1b104', 5: '/_blob/b1b1b1b1b1b1b1b1b1b1b1b1b1b1b105' }; const im = ['/_blob/1c99d6a22c94ceec1c63f3eb0459480f', '/_blob/764afa8e7774e7070feef6f55e008695', '/_blob/ffb37e68777e67c406f95e0e9c6f6159', '/_blob/eda3db04434f35445ea9371ffe01d8bb', '/_blob/3339512d9d3ec32fcfda9f1a9a7718bc', '/_blob/217138f1e32b91328258ed897ce3aa27'][k]; return { img: im, blink: bl[k] || im }; })(),
@@ -2201,8 +2203,8 @@ class Component extends DCLogic {
         learn: learn, quiz: !learn && has, noQuiz: !learn && !has, showCta: has, showPg: learn && !s.pk,
         learnCls: learn ? 'on' : '', pracCls: learn ? '' : 'on',
         scrRef: (el) => { if (el) this._scr = el; },
-        toLearn: () => { this.setState({ mode: 'learn', focus: null, step: 0, dir: 1, lastLearn: { pid: s.pid, solo: s.solo } }); this.toTop(); },
-        toPractice: () => { this.setState({ mode: 'practice', focus: null, intro: s.introShown ? false : s.intro, introShown: true }); this.toTop(); },
+        toLearn: () => { this.setState(this.gReset()); this.setState({ mode: 'learn', focus: null, step: 0, dir: 1, lastLearn: { pid: s.pid, solo: s.solo } }); this.toTop(); },
+        toPractice: () => { this.setState(this.gReset()); this.setState({ mode: 'practice', focus: null, intro: s.introShown ? false : s.intro, introShown: true }); this.toTop(); },
         bmOn: this.hasMark('' + s.pid), bmOff: !this.hasMark('' + s.pid),
         toggleBm: () => {
           const on = this.toggleMark({ type: '북마크', key: '' + s.pid, pid: s.pid, text: '', kind: '이론', date: '오늘' });
