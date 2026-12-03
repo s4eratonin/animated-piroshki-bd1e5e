@@ -253,7 +253,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .lvl{position:absolute;left:0;top:0;right:0;bottom:0;z-index:40;background:rgba(35,38,58,.5);display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease-out both}
 .bdrop{position:absolute;left:0;top:0;width:100%;height:100%}
 .lvlc{position:relative;z-index:1;width:300px;padding:28px 24px 20px;border-radius:28px;background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;animation:riseIn .32s cubic-bezier(.22,1,.36,1) both}
-.app.big .scr{zoom:1.18}
+.app.big .ttl{font-size:23px;line-height:34px}.app.big .cbig{font-size:19px !important}.app.big .cmid{font-size:18px !important}.app.big .cardx .ph{font-size:19px}.app.big .cardx .pb{font-size:18px !important}.app.big .cardx>.cdo{font-size:17px}.app.big .cardx>.cdo b{font-size:15px}.app.big .cex .hbtn{font-size:17px !important}.app.big .ck,.app.big .ck2{font-size:14px}.app.big .sub{font-size:17px !important}.app.big .sub .sh{font-size:14px}.app.big .pbody{font-size:17px !important}.app.big .ph{font-size:19px}.app.big .pb{font-size:18px !important}.app.big .lead{font-size:18px}.app.big .qt{font-size:19px}.app.big .fb,.app.big .rsheet,.app.big .mis,.app.big .memo{font-size:17px}.app.big .cm{font-size:17px}.app.big .h2{font-size:18px}.app.big .rt{font-size:16px}.app.big .rs{font-size:14px}.app.big .mcard .hl,.app.big .mcard{font-size:16px}.app.big .ghead b{font-size:18px}.app.big .today .one{font-size:14px !important}.app.big .figl{font-size:13px}
 .tk:active,.tk:hover{animation-play-state:paused !important}
 .omk{flex-shrink:0;font-size:16px;font-weight:800}
 .ok .omk{color:#1F8A5B}.no .omk{color:#C8423B}
@@ -1062,7 +1062,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         <span><b style="display: block; font-size: 16px; color: #2F56D8">+{{po.credit}}</b><span class="rs">credit</span></span>
       </div>
     </sc-if>
-    <p style="margin-top: 16px !important; font-size: 14px; line-height: 1.7">{{po.body}}</p>
+    <p class="pbody" style="margin-top: 16px !important; font-size: 14px; line-height: 1.7">{{po.body}}</p>
     <sc-if value="{{po.hasTask}}" hint-placeholder-val="{{false}}"><div class="strip so" style="margin-top: 12px"><span><b>과제</b> · {{po.task}}</span></div></sc-if>
     <sc-if value="{{po.hasLink}}" hint-placeholder-val="{{false}}"><div class="strip so" style="margin-top: 8px"><span class="one"><b>링크</b> · {{po.link}}</span></div></sc-if>
 
