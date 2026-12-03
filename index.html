@@ -2231,7 +2231,7 @@ class Component extends DCLogic {
         },
         cEasy: full ? !!pg.easy : cur.k === 'easy', cEx: false, cDd: full ? !!pg.easy : cur.k === 'dd', cLead: full ? (!pg.easy && !!pg.lead) : cur.k === 'lead', cPart: full ? pg.parts.length > 0 : cur.k === 'part', cEnd: !full && cur.k === 'end',
         deckOn: !full, deckCls: (full ? 'full' : '') + (s.hlMode ? ' hlm' : ''), fullLabel: full ? '카드로 보기 ›' : '전체보기 ›', toggleFull: () => { this.setState({ full: !full }); this.toTop(); },
-        partLabel: full ? '강의 내용' : '강의 내용 ' + (cur.k === 'part' ? cur.i + 1 : 0) + ' / ' + pg.parts.length,
+        partLabel: full ? '개념 풀이' : '개념 풀이 ' + (cur.k === 'part' ? cur.i + 1 : 0) + ' / ' + pg.parts.length,
         bmCls: this.hasMark('' + s.pid) ? 'on' : '', hlCls: 'hlt' + (s.hlMode ? ' on' : ''), hlOn: !!s.hlMode, memoCls: (s.memoPanel || memo) ? 'on' : '', memoPanel: !!s.memoPanel,
         toggleHl: () => { this.setState({ hlMode: !s.hlMode }); this.say(!s.hlMode ? '형광펜을 켰어요 · 칠할 글을 눌러요' : '형광펜을 껐어요'); },
         memoTog: () => this.setState(s.memoPanel ? { memoPanel: false, memoOpen: false } : { memoPanel: true, memoOpen: !memo, memoDraft: memo ? memo.text : '' }),
