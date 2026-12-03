@@ -1654,7 +1654,16 @@ class Component extends DCLogic {
     const s = this.state; if (s.full || s.view !== 'dict' || s.mode !== 'learn' || s.pk) return;
     const c = this.cardEl(); const E = 'cubic-bezier(.22,1,.36,1)';
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!this.canCard(d)) { if (c && c.animate && !calm) c.animate([{ transform: 'none' }, { transform: 'translateX(' + (d > 0 ? -14 : 14) + 'px)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); return; }
+    if (!this.canCard(d) && d > 0) {
+      const nextConcept = () => { const g = this.state.guided; const n = this.d().pages.length; this.openPage((this.state.pid + 1) % n, 'learn', this.state.solo); this.setState({ guided: g }); };
+      if (!c || !c.animate || calm) { nextConcept(); return; }
+      this._flip = true;
+      const a0 = c.animate([{ transform: c.style.transform || 'none' }, { transform: 'translateX(-125%) rotate(-12deg)' }], { duration: 130, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+      c.style.transform = '';
+      a0.onfinish = () => { nextConcept(); a0.cancel(); const k = this.cardEl(); if (k) k.animate([{ transform: 'translateY(11px) scale(.92)' }, { transform: 'none' }], { duration: 160, easing: E }); this._flip = false; };
+      return;
+    }
+    if (!this.canCard(d)) { if (c && c.animate && !calm) c.animate([{ transform: 'none' }, { transform: 'translateX(14px)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); return; }
     if (!c || !c.animate || calm) { this.card(d); return; }
     this._flip = true;
     const from = c.style.transform || 'none';
@@ -1691,7 +1700,7 @@ class Component extends DCLogic {
         const c0 = this.cardEl(); if (!c0) { x0 = null; return; }
         W = c0.offsetWidth;
         if (dx > 0 && this.canCard(-1)) { mode = 'back'; g = this.ghost(c0); this.card(-1); }
-        else mode = dx < 0 && this.canCard(1) ? 'fwd' : 'stuck';
+        else mode = dx < 0 ? 'fwd' : 'stuck';
       }
       const c = this.cardEl(); if (!c) return;
       if (mode === 'back') { const x = Math.min(0, -1.12 * W + Math.max(0, dx) * 1.55); c.style.transform = 'translateX(' + x + 'px) rotate(' + (x * 0.03) + 'deg)'; }
@@ -2233,7 +2242,7 @@ class Component extends DCLogic {
         segs: cards.map((x, i) => ({ cls: i < st ? 'done' : i === st ? 'on' : '' })),
         lay1: !full && cards.length - 1 - st >= 1, lay2: !full && cards.length - 1 - st >= 2,
         stepNext: () => this.flip(1), stepBack: () => this.flip(-1),
-        deckRef: (el) => this.bindDeck(el), hint: s.hlMode ? '형광펜 켜짐 · 넘기기 잠금' : (!full && st === 0 ? '밀거나 눌러서 넘겨요' : ''),
+        deckRef: (el) => this.bindDeck(el), hint: s.hlMode ? '형광펜 켜짐 · 넘기기 잠금' : (!full && st === 0 ? '밀거나 눌러서 넘겨요' : (!full && cur.k === 'end' ? '한 번 더 넘기면 다음 개념' : '')),
         detailChev: s.detailOpen ? 'rotate(180deg)' : 'rotate(0deg)', detailTog: () => this.setState({ detailOpen: !s.detailOpen }), partN: pg.parts.length, leadCls: this.hasMark(s.pid + ':L') ? 'hl' : '', hlLead: hl(s.pid + ':L', pg.lead), easyCls: this.hasMark(s.pid + ':E') ? 'hl' : '', hlEasy: hl(s.pid + ':E', pg.easy), exCls: this.hasMark(s.pid + ':X') ? 'hl' : '', hlEx: hl(s.pid + ':X', pg.ex),
         parts: ((FG) => pg.parts.map((p, i) => ({
           id: 'part' + i, n: i + 1, h: p.h, b: p.b, hasB: !!p.b,
