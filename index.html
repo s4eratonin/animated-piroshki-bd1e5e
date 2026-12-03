@@ -1574,7 +1574,7 @@ class Component extends DCLogic {
   }
 
   saveGuided(g) { this.setState({ guided: g, gkey: '', gstep: 0 }); }
-  gReset() { const g = this.state.guided || {}; return { guided: g.all ? g : {}, gkey: '', gstep: 0 }; }
+  gReset() { return { guided: this.state.guided || {}, gkey: '', gstep: 0 }; }
   guides() {
     return {
       home: [
