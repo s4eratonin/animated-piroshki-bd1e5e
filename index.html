@@ -344,7 +344,7 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .vopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .vopt{display:flex !important;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 12px !important;border-radius:16px !important;background:#fff !important;border:1.5px solid #ECE8DF !important;font-size:12px !important;font-weight:700;text-align:center !important}
 .vbox{position:relative;width:150px;height:84px;border-radius:10px;background:#F6F4EF;overflow:hidden}
-.rsheet{flex-shrink:0;display:flex;flex-direction:column;padding:16px 20px 12px;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(35,38,58,.12);font-size:14px;line-height:1.6;animation:sheetUp .28s cubic-bezier(.22,1,.36,1) both;position:relative;z-index:4}.rsheet .fbt{display:block;font-size:16px;font-weight:800;line-height:24px}.rsheet.ok .fbt{color:#14804F}.rsheet.no .fbt{color:#C8423B}.rsheet .two{margin-top:14px}
+.ckbar{flex-shrink:0;position:relative;z-index:4;padding:10px 20px 12px;background:#F6F4EF;box-shadow:0 -10px 12px #F6F4EF}.ckbar.on{background:#fff;box-shadow:none;padding-top:4px}.rsheet{flex-shrink:0;display:flex;flex-direction:column;padding:16px 20px 12px;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(35,38,58,.12);font-size:14px;line-height:1.6;animation:sheetUp .28s cubic-bezier(.22,1,.36,1) both;position:relative;z-index:4}.rsheet .fbt{display:block;font-size:16px;font-weight:800;line-height:24px}.rsheet.ok .fbt{color:#14804F}.rsheet.no .fbt{color:#C8423B}.rsheet .two{margin-top:14px}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .fb{margin-top:16px;padding:16px;border-radius:16px;font-size:14px;line-height:1.65}
 .fb.ok{background:#E8F6EE;color:#14553A}.fb.no{background:#FCECEA;color:#7E2520}
@@ -719,9 +719,6 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         <sc-if value="{{lab.isCycle}}" hint-placeholder-val="{{false}}">
           <span class="rs" style="margin-top: 10px; text-align: center">미리보기 안의 버튼을 직접 눌러서 바꿔요.</span>
         </sc-if>
-        <sc-if value="{{lab.canCheck}}" hint-placeholder-val="{{true}}">
-          <button class="b1 {{lab.checkCls}}" onClick="{{lab.check}}" style="flex: none; margin-top: 16px">정답 확인하기</button>
-        </sc-if>
         <sc-if value="{{lab.prev}}" hint-placeholder-val="{{false}}">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px"><span class="rs">전에 푼 문제예요 · {{lab.prevRes}}</span><button class="lnk" onClick="{{qz.next}}">{{qz.nextLabel}} ›</button></div>
         </sc-if>
@@ -732,6 +729,9 @@ a{color:#2F56D8}a:hover{color:#2443AE}
         <sc-if value="{{lab.miss}}" hint-placeholder-val="{{false}}">
           <div class="rsheet no"><div style="display: flex; gap: 12px; align-items: center"><img class="pose mm" src="/_blob/5f0a6edd9c28ce87d8366dcf56a88c99" alt=""><span style="flex: 1; min-width: 0"><span class="fbt">아직 아니에요</span>{{lab.hint}}</span></div></div>
         </sc-if>
+        <sc-if value="{{dict.quiz}}" hint-placeholder-val="{{false}}"><sc-if value="{{lab.canCheck}}" hint-placeholder-val="{{true}}">
+          <div class="ckbar {{lab.barCls}}"><button class="b1 {{lab.checkCls}}" onClick="{{lab.check}}" style="flex: none; width: 100%">정답 확인하기</button></div>
+        </sc-if></sc-if>
       <sc-if value="{{qz.done}}" hint-placeholder-val="{{false}}">
         <div class="rsheet ok"><div style="display: flex; gap: 12px; align-items: flex-start"><img class="pose bounce mm" src="/_blob/2094e444d8c4aa4a70885eba784dea4d" alt=""><span style="flex: 1; min-width: 0"><span class="fbt">맞았어요</span>{{qz.why}}<sc-if value="{{qz.isBookDone}}" hint-placeholder-val="{{false}}"><button class="lnk" onClick="{{qz.openBook}}" style="display: block; margin-top: 8px; color: #5B45C9 !important; font-weight: 700">내 {{qz.bshort}}에 들어간 모습 보기 ›</button></sc-if></span></div>
         <sc-if value="{{qz.mission}}" hint-placeholder-val="{{false}}">
@@ -2304,7 +2304,7 @@ class Component extends DCLogic {
           els: els.filter((e) => !e.fb || (res != null && !cmp)).map((e) => Object.assign({}, e, { plain: e.tap < 0, isTap: e.tap >= 0, go: () => { if (e.tap >= 0) { const c = val.slice(); c[e.tap] = (c[e.tap] + 1) % sp.vn; setV(c); } } })),
           isSlide: k === 'slide' && res !== 'ok', isToggle: k === 'toggle', isPick: k === 'pick', isSort: k === 'sort', isOrder: k === 'order', isCycle: k === 'cycle',
           ctl: [], its: [], opts: [], items: [],
-          canCheck: res !== 'ok', checkCls: ready ? '' : 'off',
+          canCheck: res !== 'ok', checkCls: ready ? '' : 'off', barCls: res === 'no' ? 'on' : '',
           miss: res === 'no', hint: sp.sc ? '미리보기 아래에 뜬 한 줄을 읽고 다시 해 보세요. 값을 바꾸면 그 줄은 다시 숨겨져요.' : (k === 'pick' ? '다른 보기를 골라 보세요.' : (k === 'toggle' ? '켜고 끈 것을 하나씩 다시 살펴보세요.' : '× 표시된 것을 다시 생각해 보세요.')),
           prev: res == null && prevA != null, prevRes: prevA === 1 ? '정답' : '오답',
           check: () => {
