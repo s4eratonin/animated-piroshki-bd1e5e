@@ -455,10 +455,10 @@ a{color:#2F56D8}a:hover{color:#2443AE}
 .pscreen{border-radius:20px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
 .blk{position:relative;padding:10px 12px;border-bottom:1px dashed #E6E2D8;min-height:44px}
 .blk.lock{background:#F6F4EF}
-.blk.fresh{z-index:1;background:#F6F3FF;box-shadow:inset 0 0 0 2px #5B45C9;animation:pieceIn .6s cubic-bezier(.22,1,.36,1) .25s both}.blk.fresh .bl span:last-child{color:#fff;background:#5B45C9;padding:1px 6px;border-radius:8px}
+.blk.fresh{z-index:1;background:#F6F3FF;box-shadow:inset 0 0 0 2px #5B45C9;animation:pieceIn .6s cubic-bezier(.22,1,.36,1) .25s both}.blk.fresh .bl span:last-child{color:#fff;background:#5B45C9;padding:2px 8px;border-radius:10px}
 @keyframes pieceIn{0%{opacity:0;transform:translateY(-22px) scale(1.04)}100%{opacity:1;transform:none}}
 .blk .bl{font-size:12px;font-weight:700;color:#5B45C9;margin-bottom:6px;display:flex;justify-content:space-between}
-.blk.lock .bl{color:#5F6172;margin-bottom:0}
+.blk.lock .bl{color:#5F6172;margin-bottom:0}.bl{align-items:center;gap:8px}.bl span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl span:last-child{flex:none;white-space:nowrap}
 .sk{display:block;border-radius:4px;background:#E6E2D8}
 .sk.a{background:#D9CCFF}.sk.d{background:#23263A}.sk.p{background:#5B45C9}
 .chrow{width:100%;min-height:56px;display:flex !important;align-items:center;gap:12px;padding:0 16px !important;border-bottom:1px solid #ECE8DF !important}
@@ -2637,7 +2637,7 @@ class Component extends DCLogic {
               else if (sp.k === 'cycle') val = [0, 0, 0];
               else { const rec = (k2, acc) => { if (k2 === sp.c.length) return sp.ok(acc) ? acc : null; for (let x = sp.c[k2].min; x <= sp.c[k2].max; x += sp.c[k2].st) { const r2 = rec(k2 + 1, acc.concat([x])); if (r2) return r2; } return null; }; val = rec(0, []) || sp.c.map((c2) => c2.v); }
             }
-            b.real = true; b.cls = b.isNew ? 'fresh' : ''; if (b.isNew) b.st = '방금 넣은 조각 · ' + c.n + ' / ' + c.m; b.h = Math.round(sp.h * 0.677);
+            b.real = true; b.cls = b.isNew ? 'fresh' : ''; if (b.isNew) b.st = '새 조각'; b.h = Math.round(sp.h * 0.677);
             b.els = (sp.k === 'pick' ? sp.sc(val, sp.o) : sp.sc(val)).filter((e) => !e.fb);
           }
           if (!wed && done) { const sc = this.bookScenes(s.book); if (sc && sc[i]) { b.real = true; b.h = Math.round(sc[i][0] * 0.677); b.els = sc[i][1]; } }
