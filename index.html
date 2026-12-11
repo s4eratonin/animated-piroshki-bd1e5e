@@ -482,6 +482,10 @@ a{color:#1269F5}a:hover{color:#0852CA}
 .tg{padding:2px 6px;border-radius:5px;font-size:10px;font-weight:700;line-height:14px;letter-spacing:.04em}
 .tg.ut{background:#252D38;color:#fff}.tg.iv{background:#EAF2FF;color:#1269F5}.tg.sv{background:#E8EAED;color:#4A5463}.tg.fr{background:#fff;color:#4A5463;box-shadow:inset 0 0 0 1px #EAEBEE}
 .hot{background:#fff !important}
+/* 정렬 12.12 */
+.cardx>.cpn+.ck{margin-top:0}
+.tg{display:inline-block;min-width:72px;box-sizing:border-box;text-align:center}
+.toast{top:139px;padding:16px;border-radius:26px;line-height:20px}
 </style>
 </helmet>
 <div class="app {{bigCls}}">
@@ -2656,7 +2660,7 @@ class Component extends DCLogic {
               else { const rec = (k2, acc) => { if (k2 === sp.c.length) return sp.ok(acc) ? acc : null; for (let x = sp.c[k2].min; x <= sp.c[k2].max; x += sp.c[k2].st) { const r2 = rec(k2 + 1, acc.concat([x])); if (r2) return r2; } return null; }; val = rec(0, []) || sp.c.map((c2) => c2.v); }
             }
             b.real = true; b.cls = b.isNew ? 'fresh' : ''; if (b.isNew) b.st = '새 조각'; b.h = Math.round(sp.h * 0.677);
-            b.els = (sp.k === 'pick' ? sp.sc(val, sp.o) : sp.sc(val)).filter((e) => !e.fb);
+            { const all = (sp.k === 'pick' ? sp.sc(val, sp.o) : sp.sc(val)); let els = all.filter((e) => !e.fb); const bg = els[0]; if (els.length < all.length && bg && bg.t === '' && bg.x === 0 && bg.y === 0 && bg.w >= 313 && els.length > 1) { const rest = els.slice(1); const top = Math.min.apply(null, rest.map((e) => e.y)); const bot = Math.max.apply(null, rest.map((e) => e.y + e.h)); const dy = Math.round((bg.h - (bot - top)) / 2 - top); if (dy > 2 && bot + dy <= bg.h) els = [bg].concat(rest.map((e) => Object.assign({}, e, { y: e.y + dy }))); } { const blank = (e) => e && e.t === '' && e.x === 0 && e.y === 0 && e.w >= 313 && /^(transparent|#fff|#ffffff)$/i.test(String(e.bg)) && e.bd === '0'; const colored = els[0] && els[0].t === '' && els[0].x === 0 && els[0].y === 0 && els[0].w >= 313 && !blank(els[0]); const body = els.filter((e) => !blank(e) && e.op !== 0); if (!colored && body.length) { const top = Math.min.apply(null, body.map((e) => e.y)); const bot = Math.max.apply(null, body.map((e) => e.y + e.h)); const pad = 14; const sh = top - pad; const nh = bot - top + pad * 2; els = els.map((e) => blank(e) ? Object.assign({}, e, { h: nh, lh: nh }) : Object.assign({}, e, { y: e.y - sh })); b.h = Math.round(nh * 0.677); } } b.els = els; }
           }
           if (!wed && done) { const sc = this.bookScenes(s.book); if (sc && sc[i]) { b.real = true; b.h = Math.round(sc[i][0] * 0.677); b.els = sc[i][1]; } }
           for (let k = 0; k < 7; k++) b['k' + k] = done && !b.real && k === i;
